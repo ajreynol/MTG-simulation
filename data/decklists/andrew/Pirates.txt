@@ -1,0 +1,35 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Pirates
+
+1 Captain Lannery Storm
+2 Headstrong Brute
+2 Lightning-Rig Crew
+1 Firery Cannonade
+1 Rigging Runner
+1 Captivating Crew
+3 Pirates Cutlass
+2 Dire Fleet Captain
+2 Marauding Looter
+1 Storm Fleet Sprinter
+1 Hostage Taker
+2 Chart a Course
+2 Storm Fleet Aerialist
+3 Sailor of Means
+2 Storm Fleet Spy
+1 Daring Saboteur
+1 Fathom Fleet Captain
+1 Ruthless Knave
+2 Costly Plunder
+3 Contract Killing
+2 March of the Drowned
+3 Dire Fleet Hoarder
+2 Grasping Scoundrel
+3 Swamp
+4 Mountain
+4 Island
+2 Izzet Boilerworks
+2 Dimir Aqueduct
+2 Rakdos Carnarium
+1 Drowned Catacomb
+1 Dragonskull Summit

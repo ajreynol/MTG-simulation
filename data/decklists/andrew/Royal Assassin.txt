@@ -1,0 +1,23 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Royal Assassin
+
+10 Island
+10 Swamp
+2 Rootwater Depths
+1 Underground River
+3 Icy Manipulator
+2 Puppet Strings
+1 Lim-Duls Vault
+1 Diabolic Vision
+4 Counterspell
+2 Cancel
+4 Walking Dream
+2 Control Magic
+4 Royal Assassin
+4 Norritt
+3 Death Stroke
+1 Hatred
+1 Endless Scream
+2 Sengir Vampire
+3 Wall of Souls

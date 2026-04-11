@@ -1,0 +1,16 @@
+{
+  "label": "cross_owner_xmage_20260411_live_real",
+  "generated_at": "2026-04-11T14:55:30Z",
+  "notes": "Historical real XMage subset filtered to exact-60 decklists included in this repo.",
+  "matchup_count": 8,
+  "matchup_files": [
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/Wolfpack__vs__Counterspell.json",
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/Wolfpack__vs__Dark_Ritual.json",
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/Wolfpack__vs__Power_Surge.json",
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/extort__vs__Counterspell.json",
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/extort__vs__Dark_Ritual.json",
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/extort__vs__Power_Surge.json",
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/wumpus__vs__Counterspell.json",
+    "data/xmage_phase1/cross_owner/cross_owner_xmage_20260411_live_real/matchups/wumpus__vs__Dark_Ritual.json"
+  ]
+}

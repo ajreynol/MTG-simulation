@@ -1,0 +1,19 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Stromgald
+
+4 Krenkos Command
+4 Dragon Fodder
+4 Goblin Grenade
+1 Mogg Maniac
+3 Marton Stromgald
+2 Shock
+2 Goblin King
+4 Dynacharge
+4 Mob Justice
+2 Goblin War Drums
+1 Mogg Fanatic
+4 Goblin Balloon Brigade
+4 Mogg Raider
+3 Goblin Soothsayer
+18 Mountain

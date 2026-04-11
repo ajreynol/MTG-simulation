@@ -1,0 +1,31 @@
+4 Colossal Might (CMD) 190
+3 Elemental Bond (TDC) 254
+4 Evolving Wilds (DSC) 274
+4 Fanatic of Xenagos (BNG) 147
+1 Fires of Yavimaya (CNS) 188
+1 Forest (C18) 305
+1 Forest (PCA) 155
+2 Forest (PCA) 152
+1 Forest (ORI) 271
+1 Forest (ORI) 270
+2 Forest (DTK) 262
+1 Forest (DDJ) 88
+1 Forest (M21) 273
+2 Gruul Guildmage (RVR) 189
+4 Jund Hackblade (ARB) 138
+1 Mountain (CM2) 303
+1 Mountain (DDT) 61
+1 Mountain (ORI) 266
+1 Mountain (ORI) 265
+1 Mountain (RTR) 268
+1 Mountain (BTD) 86
+1 Mountain (M20) 274
+1 Mountain (M20) 273
+1 Mountain (CMM) 795
+4 Naya Hushblade (ARB) 141
+2 Prey Upon (UMA) 178
+1 Psychotic Fury (DIS) 68
+1 Savage Twister (GK2) 97
+3 Scab-Clan Mauler (RVR) 219
+4 Trace of Abundance (ARB) 142
+4 Wild Cantor (GPT) 149

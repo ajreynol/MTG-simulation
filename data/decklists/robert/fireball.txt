@@ -1,0 +1,36 @@
+1 Ainok Guide (FRF) 121
+2 Borderland Ranger (E02) 31
+4 Centaur's Herald (RTR) 118
+1 Channel (4ED) 236
+1 Circle of Elders (DTK) 176
+2 Disintegrate (TSB) 58
+1 Elvish Visionary (CMR) 223
+1 Fearsome Temper (BNG) 95
+1 Fireball (BTD) 37
+4 Forest (C18) 305
+4 Forest (DDO) 65
+3 Forest (DDO) 64
+4 Forest (THS) 246
+1 Hydra Broodmaster (M3C) 233
+1 Ley Druid (5ED) 308
+1 Lightning Talons (BBD) 180
+2 Madcap Skills (MM3) 99
+2 Maniacal Rage (CON) 68
+1 Mountain (CM2) 302
+1 Mountain (DDT) 63
+1 Mountain (DDT) 61
+1 Mountain (THS) 244
+1 Mountain (ATH) 82
+1 Nature's Lore (P02) 135
+1 Nissa's Pilgrimage (C17) 155
+1 Ranger's Path (M13) 186
+1 Savage Ventmaw (FDN) 665
+1 Search for Tomorrow (CMR) 436
+1 Sheltered Aerie (DTK) 206
+1 Untamed Wilds (S99) 148
+3 Verdant Haven (M15) 206
+2 Viridian Joiner (MRD) 138
+2 Volcanic Strength (M13) 155
+2 Voyaging Satyr (CN2) 195
+2 Whisperer of the Wilds (2XM) 187
+1 Zendikar Incarnate (C18) 195

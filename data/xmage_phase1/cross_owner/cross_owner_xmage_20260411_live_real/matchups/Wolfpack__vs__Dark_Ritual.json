@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:36:20.897Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "Wolfpack",
+  "deck_b": "Dark Ritual",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "Wolfpack": 0,
+    "Dark Ritual": 1,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=3b751024-e1bd-415f-ba4e-bd492ea6ae7a players=\"Dark Ritual_ai, Wolfpack_ai\" result=\"Dark Ritual_ai [1-0], Wolfpack_ai [0-1]\""
+  ]
+}

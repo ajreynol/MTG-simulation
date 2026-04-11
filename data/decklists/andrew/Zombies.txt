@@ -1,0 +1,21 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Zombies
+
+4 Dark Ritual
+19 Swamp
+4 Gutter Skulk
+3 Essence Harvest
+2 Ashes to Ashes
+2 Reckless Spite
+2 Deviant Glee
+2 Ragamuffin
+2 Pestilence
+1 Zombie Master
+2 Unholy Strength
+3 Dross Crocodile
+4 Warpath Ghoul
+1 Phyrexian Ghoul
+3 Slitherhead
+4 Shepard of Rot
+2 Gutles Ghoul

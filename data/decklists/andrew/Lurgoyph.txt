@@ -1,0 +1,23 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Lurgoyph
+# Note: Remove Arbor Elf, add Llanowar Elves
+
+18 Forest
+3 Respite
+3 Overgrowth
+2 Killer Bees
+3 Llanowar Elves
+4 Brushstrider
+1 Regrowth
+3 Nevinyrrals Disk
+4 Constant Mists
+2 Spore Flower
+2 Needle Storm
+2 Force of Nature
+1 Gigantosaurus
+1 Swordwise Centaur
+4 Arbor Elf
+1 Llanowar Elves
+2 Hermit Druid
+4 Lhurgoyf

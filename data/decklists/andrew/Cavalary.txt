@@ -1,0 +1,17 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Cavalary
+
+4 Dawn Charm
+4 Outrider en-Kor
+4 Benalish Cavalry
+4 Celesial Crusader
+3 Fortify
+3 Glorius Anthem
+2 Blazing Archon
+4 Sidewinder Sliver
+4 Cavalry Master
+1 Mass Calcify
+3 Riftmarked Knight
+4 Knight of the Holy Nimbus
+20 Plains

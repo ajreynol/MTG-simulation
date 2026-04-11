@@ -1,0 +1,18 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Dark Ritual
+
+4 Dark Ritual
+4 Unholy Strength
+4 Raging Goblin
+4 Blood Lust
+4 Lightning Bolt
+2 Madcap Skills
+9 Mountain
+9 Swamp
+4 Rakdos Shred-Freak
+4 Rakdos Cackler
+4 Dauthi Marauder
+4 Dauthi Horror
+2 Bump in the Night
+2 Vampire Nighthawk

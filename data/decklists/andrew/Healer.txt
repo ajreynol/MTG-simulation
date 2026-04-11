@@ -1,0 +1,19 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Healer
+
+4 Samite Healer
+3 Festival of the Guildpact
+3 Azors Elocutors
+4 Serra Angel
+2 Holy Day
+2 Orim Samite Healer
+2 Disenchant
+3 Master Decoy
+4 Watchdog
+4 Benevolent Ancestor
+2 Feremef Healer
+3 Clergy en-Vec
+1 Loxodon Anchorite
+1 Time Bomb
+22 Plains

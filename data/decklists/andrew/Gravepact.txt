@@ -1,0 +1,24 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Gravepact
+
+4 Black Knight
+1 Hells Caretaker
+4 Nether Shadow
+2 Fog of Gnats
+2 Will-o-th-Wisp
+1 Phyrexian Vault
+19 Swamp
+1 Minions Murmurs
+2 Altars Reap
+1 Demonic Tutor
+1 Diabolic Tutor
+3 Bloodthrone Vampire
+1 Buried Alive
+4 Animate Dead
+1 Commander Greven il-Vec
+4 Grave Pact
+3 Gravedigger
+2 Hecatomb
+2 Diabolic Edict
+2 Skirk Ridge Exhumer

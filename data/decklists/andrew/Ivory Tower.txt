@@ -1,0 +1,23 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Ivory Tower
+
+17 Plains
+2 Zuran Orb
+3 Winter Ord
+3 Howling Mine
+2 Meekstone
+2 Ivory Tower
+2 Millstone
+1 Marble Diamond
+1 Sol Ring
+1 Library of Leng
+1 Land Tax
+4 Pacifism
+4 Swords to Plowshares
+3 Balance
+2 Island Sanctuary
+1 Armageddon
+3 Disenchant
+4 Reverse Damage
+4 Wrath of God

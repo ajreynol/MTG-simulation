@@ -1,0 +1,18 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Bad Moon
+
+3 Kormus Bell
+2 Vampire Nighthawk
+3 Foul Imp
+2 Sewer Rats
+4 Bad Moon
+4 Dark Banishing
+4 Vampire Bats
+2 Skulking Ghost
+4 Pit Imp
+4 Mourning Thrull
+2 Terror
+4 Daggerdrone Imp
+2 Lord of the Pit
+20 Swamp

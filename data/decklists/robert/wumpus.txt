@@ -1,0 +1,38 @@
+2 Basilica Screecher (CLU) 105
+3 Child of Night (M19) 89
+2 Corpse Blockade (GTC) 60
+2 Cradle to Grave (PLC) 67
+3 Daggerdrome Imp (BBD) 140
+1 Dark Prophecy (M14) 93
+2 Doom Blade (E02) 18
+1 Fourth Bridge Prowler (AER) 60
+1 Gifted Aetherborn (AER) 61
+2 Gray Merchant of Asphodel (C14) 146
+1 Hero's Downfall (THS) 90
+3 Paralyze (4ED) 151
+1 Pestilence (BRB) 49
+2 Pestilence (4ED) 152
+2 Pulse Tracker (FDN) 612
+3 Rathi Trapper (TSR) 133
+1 Sanguimancy (BNG) 81
+3 Servant of Tymaret (BNG) 82
+2 Sign in Blood (DSC) 156
+1 Swamp (CM2) 295
+1 Swamp (CM2) 293
+1 Swamp (XLN) 269
+1 Swamp (KLD) 257
+1 Swamp (DDR) 70
+2 Swamp (DDR) 68
+2 Swamp (DDR) 67
+2 Swamp (DDR) 66
+1 Swamp (DDQ) 75
+1 Swamp (BFZ) 260
+1 Swamp (ORI) 261
+1 Swamp (M20) 271
+2 Swamp (M21) 267
+1 Swamp (FDN) 276
+1 Thrashing Wumpus (MMQ) 166
+1 Touch of Death (5ED) 200
+1 Vendetta (ROE) 130
+1 Walk the Plank (XLN) 130
+1 Wall of Limbs (TDC) 200

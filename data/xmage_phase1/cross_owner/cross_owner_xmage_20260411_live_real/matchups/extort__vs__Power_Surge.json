@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:36:59.259Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "extort",
+  "deck_b": "Power Surge",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "extort": 1,
+    "Power Surge": 0,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=7c36586e-1e75-43c0-b8a8-e2084b887902 players=\"Power Surge_ai, extort_ai\" result=\"Power Surge_ai [0-1], extort_ai [1-0]\""
+  ]
+}

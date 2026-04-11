@@ -1,0 +1,19 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Mindstab
+
+4 Mindstab Thrull
+2 Coercion
+3 Hymn to Tourach
+2 Mind Twist
+3 Shrieking Affliction
+4 The Rack
+2 Hypnotic Spector
+1 Abyssal Specter
+4 Dark Ritual
+4 Dark Banishing
+3 Wrench Mind
+2 Nightmare
+4 Drain Life
+1 Mindwarper
+21 Swamp

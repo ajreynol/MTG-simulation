@@ -1,0 +1,34 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Sliver Queen
+
+1 Sliver Queen
+1 Altar of Bone
+2 Quilled Sliver
+4 Winged Sliver
+1 Harmonic Sliver
+1 Opaline Sliver
+1 Vanquishers Banner
+1 Spinneret Sliver
+1 Fungus Sliver
+2 Congregation at Dawn
+4 Sinew Sliver
+4 Muscle Sliver
+2 Sidewinder Sliver
+1 Mesmeric Sliver
+2 Crystalline Sliver
+2 Talon Sliver
+2 Watcher Sliver
+3 Pultice Sliver
+4 Gemhide Sliver
+1 Victual Sliver
+2 Simic Growth Chamber
+2 Flood Plain
+1 Island
+1 Mountain
+1 Swamp
+2 Selesnya Sanctuary
+4 Terramorphic Expanse
+2 Azorius Chancery
+2 Plains
+3 Forest

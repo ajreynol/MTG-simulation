@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:36:14.612Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "Wolfpack",
+  "deck_b": "Counterspell",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "Wolfpack": 1,
+    "Counterspell": 0,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=5714b28f-a47f-45d5-9da5-6c515d9348cc players=\"Counterspell_ai, Wolfpack_ai\" result=\"Counterspell_ai [0-1], Wolfpack_ai [1-0]\""
+  ]
+}

@@ -1,0 +1,27 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Brontodon
+
+4 Belligerent Brontodon
+3 Concordia Pegasus
+2 Crushing Canopy
+2 Druid of the Cowl
+2 Conviction
+1 Priest of the Wakening Sun
+4 Veteran Armorer
+3 Wall of Roots
+4 Looming Altasaur
+1 Steadfast Armasaur
+1 Bellowing Aegisaur
+1 Imperial Lancer
+2 Penumbra Spider
+3 Kinjallis Caller
+4 Atzocan Archer
+1 Territorial Hammerskull
+2 Selesnya Sagittars
+5 Plains
+5 Forest
+2 Tranquil Garden
+4 Selesnya Sanctuary
+3 Artic Flats
+1 Elfhame Palace

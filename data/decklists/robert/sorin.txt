@@ -1,0 +1,41 @@
+1 Ajani's Sunstriker (CNS) 66
+1 Ancient Craving (VOC) 117
+1 Archangel of Thune (2XM) 5
+2 Child of Night (M19) 89
+1 Death Grasp (C15) 215
+1 Doom Blade (E02) 18
+1 Elgaud Inquisitor (DKA) 6
+1 Falkenrath Noble (DSC) 140
+1 Gift of Orzhova (MM3) 209
+2 Lightkeeper of Emeria (CMA) 15
+1 Mangara's Blessing (MIR) 25
+1 Markov Patrician (ISD) 107
+1 Mortify (FDN) 662
+2 Murder (CMR) 134
+1 Orzhov Guildgate (FDN) 692
+1 Orzhov Keyrune (GTC) 233
+1 Pacifism (BBD) 101
+2 Plains (MD1) 19
+1 Plains (M13) 233
+2 Plains (M21) 261
+1 Plains (M21) 260
+3 Purge the Profane (GTC) 190
+1 Seraph of Dawn (CMR) 44
+3 Sign in Blood (DSC) 156
+1 Sorin's Thirst (M20) 325
+1 Sorin, Lord of Innistrad (DDK) 1 *F*
+1 Sunbond (BNG) 28
+1 Swamp (CM2) 299
+2 Swamp (DDQ) 76
+1 Swamp (DDQ) 74
+2 Swamp (DDM) 80
+1 Swamp (DDK) 78
+1 Swamp (M21) 267
+2 Swamp (FDN) 276
+1 Tainted Field (CMM) 1039
+1 Trained Caracal (RTR) 27
+1 Unmake (DDK) 27
+4 Vampire Nighthawk (FDN) 186
+4 Vendetta (ROE) 130
+2 Victim of Night (DDQ) 67
+1 Vizkopa Guildmage (GK2) 47

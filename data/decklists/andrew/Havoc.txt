@@ -1,0 +1,30 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Havoc
+
+4 Rakdos Shred-Freak
+2 Zuran Orb
+2 Unfriendly Fire
+4 Fireslinger
+1 Incinerate
+2 Sulfuric Vortex
+1 Cryptborn Horror
+4 Volcanic Hammer
+2 Havor Festival
+1 Lightning Strike
+2 Searing Spear
+2 Searing Blood
+1 Hellhole Flailer
+3 Rakdos Ickspitter
+1 Rakdos Return
+4 Bump in the Night
+3 Lava Axe
+2 Dire Fleet Ranger
+2 Lantern-Lit Graveyard
+1 Rakdos Guildgate
+1 Tainted Peak
+1 Cinder Barrens
+1 Tresserhorn Sinks
+1 Barbarian Ring
+7 Swamp
+5 Mountain

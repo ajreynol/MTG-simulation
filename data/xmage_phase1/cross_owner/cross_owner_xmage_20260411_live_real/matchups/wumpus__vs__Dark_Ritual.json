@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:37:16.946Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "wumpus",
+  "deck_b": "Dark Ritual",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "wumpus": 1,
+    "Dark Ritual": 0,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=352a55d5-a650-45b9-a0fd-e039c9338537 players=\"Dark Ritual_ai, wumpus_ai\" result=\"Dark Ritual_ai [0-1], wumpus_ai [1-0]\""
+  ]
+}

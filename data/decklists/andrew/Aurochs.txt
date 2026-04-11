@@ -1,0 +1,18 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Aurochs
+
+2 Fyndhorn Elves
+1 Llanowar Elves
+2 Evolution Charm
+4 Wall of Roots
+2 Recollect
+2 Gatecreeper Wine
+4 Aurochs
+4 Aurochs Herd
+4 Bull Aurochs
+2 Storm Front
+4 Wrap in Vigor
+4 Rimehorn Aurochs
+4 Carven Caryatid
+21 Forest

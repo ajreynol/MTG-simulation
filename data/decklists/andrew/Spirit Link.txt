@@ -1,0 +1,18 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Spirit Link
+
+4 Spirit Link
+3 Blessing
+2 Serra Angel
+4 Flickering Ward
+4 White Knight
+4 Trained Caracal
+3 Celestial Ancient
+2 Swords to Plowshares
+2 Wall of Essence
+1 Dawn Elemental
+1 Disenchant
+3 Skyshroud Falcon
+3 Master Decoy
+24 Plains

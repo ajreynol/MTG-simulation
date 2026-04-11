@@ -1,0 +1,32 @@
+2 Arbor Elf (A25) 160
+1 Archetype of Endurance (BNG) 116
+1 Crush of Wurms (JUD) 110
+1 Deadbridge Goliath (GK1) 55
+1 Devoted Druid (SHM) 110
+1 Dosan the Falling Leaf (CHK) 205
+1 Elemental Bond (TDC) 254
+4 Elvish Mystic (CMM) 284
+1 Fertile Thicket (DDR) 27
+1 Forest (C18) 305
+4 Forest (CMA) 313
+3 Forest (CMA) 311
+3 Forest (DDO) 65
+2 Forest (DDO) 64
+1 Forest (C19) 301
+3 Forest (M21) 273
+3 Forest (M21) 274
+2 Garruk's Packleader (BLC) 218
+1 Gravity Well (ROE) 185
+1 Greenweaver Druid (DPA) 68
+3 Karametra's Acolyte (THS) 160
+1 Karstoderm (DST) 77
+1 Leatherback Baloth (WWK) 107
+4 Overgrowth (9ED) 262
+1 Pelakka Wurm (M19) 192
+3 Predator's Rapport (GTC) 129
+3 Predatory Focus (GPT) 92
+1 Prey Upon (AER) 120
+1 Sight of the Scalelords (DTK) 207
+3 Terra Stomper (ORI) 288
+1 Thragtusk (NCC) 316
+1 Voyaging Satyr (CN2) 195

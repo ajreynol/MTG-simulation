@@ -1,0 +1,25 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Channel
+
+4 Channel
+2 Mana Vault
+4 Basalt Monolith
+2 Feral Animist
+4 Yavimaya Ants
+2 Rampant Growth
+2 Skyshroud Elf
+3 Llanowar Elves
+4 Disintegrate
+4 Fireball
+4 Kaerveks Torch
+2 Lava Burst
+2 Rolling Thunder
+9 Mountain
+4 Forest
+1 Mountain Valley
+1 Karplusan Forest
+2 Mogg Hollows
+1 Dwarven Ruins
+1 Hallow Trees
+2 Havenwood Battleground

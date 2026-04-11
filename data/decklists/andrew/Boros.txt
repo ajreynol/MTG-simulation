@@ -1,0 +1,22 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Boros
+
+4 Madcap Skills
+3 Fists of the Anvil
+4 Reckless Charge
+1 Bedlam
+3 Truefire Paladin
+4 Boros Swiftblade
+4 Sky Terror
+3 Flame-Kin Zealot
+2 Boros Signet
+3 Terramorphic Expanse
+2 Shimmering Grotto
+8 Mountain
+5 Plains
+2 Boros Mastiff
+3 Fabled Hero
+1 Boros Fury-Shield
+4 Fencing Ace
+4 Elite Vanguard

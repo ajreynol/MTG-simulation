@@ -1,0 +1,20 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Living Lands
+
+1 Fog
+2 Spore Cloud
+3 Seek the Horizon
+4 Tangle Golem
+3 Thelonite Druid
+3 Journey of Discovery
+4 Wood Elves
+3 Arbor Elf
+2 Uktabi Wildcats
+4 Echoing Courage
+1 Skyshroud Claim
+2 Vitalize
+4 Imperiosaur
+2 Living Lands
+2 Hurricane
+20 Forest

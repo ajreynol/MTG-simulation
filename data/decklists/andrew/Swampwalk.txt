@@ -1,0 +1,19 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Swampwalk
+
+1 Jet Medallion
+2 Contaminated Ground
+4 Dark Ritual
+4 Pestilence
+1 Temporal Extortion
+4 Sewer Shambler
+3 Moor Fiend
+3 Dirtwater Wraith
+3 Tainted Well
+1 Endless Scream
+3 Simulacrum
+4 Lost Soul
+3 Bog Wraith
+4 Plague Beetle
+20 Swamp

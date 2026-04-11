@@ -1,0 +1,21 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Doorkeeper
+
+4 Island
+5 Mountain
+4 Forest
+1 Hallow Trees
+4 Thornwood Falls
+3 Disintegrate
+4 Pyroclasm
+2 Fireball
+3 Hover Barrier
+4 Doorkeeper
+3 Wall of Air
+4 Spell Burst
+4 Overgrown Battlement
+4 Axebane Guardian
+3 Wall of Blossom
+4 Tinder Wall
+4 Carven Caryatid

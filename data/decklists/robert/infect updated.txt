@@ -1,0 +1,32 @@
+1 Apostle's Blessing (MM2) 8
+2 Blight Mamba (ONC) 105
+1 Blossoming Defense (KLD) 146
+1 Carrion Call (ONC) 106
+1 Cystbearer (SOM) 117
+1 Epic Confrontation (A25) 170
+1 Forest (CMA) 313
+1 Forest (CMA) 311
+1 Forest (DDO) 65
+1 Forest (DDO) 64
+1 Forest (ITP) 66
+2 Forest (ITP) 65
+1 Forest (ITP) 67
+1 Forest (FIN) 306
+8 Forest (TMT) 257
+2 Forest (TMT) 195
+3 Giant Growth (BBD) 200
+1 Giant Growth (FDN) 223
+1 Glistener Elf (NPH) 111
+1 Might of Old Krosa (TSR) 217
+4 Mutagenic Growth (MM2) 149
+4 Necropede (SOM) 185
+4 Phytoburst (DGM) 46
+1 Plague Myr (ONC) 139
+2 Predator's Strike (MRD) 128
+1 Snakeskin Veil (FDN) 233
+2 Snakeskin Veil (TDM) 159
+1 Tamiyo's Safekeeping (NEO) 211
+1 Tangle Angler (SOM) 128
+2 Tel-Jilad Fallen (SOM) 130
+4 Titanic Growth (M21) 210
+2 Vines of Vastwood (MM2) 168

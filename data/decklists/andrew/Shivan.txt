@@ -1,0 +1,21 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Shivan
+
+2 Final Fortune
+1 Sol Ring
+1 Ruby Medallion
+1 Jokulhaups
+4 Lightning Bolt
+2 Shivan Dragon
+4 Ball Lightning
+4 Dragon Whelp
+2 Roc Hatchling
+2 Granite Gargoyle
+2 Furnace Whelp
+4 Blood Lust
+2 Furnace Spirit
+1 Furnace of Wrath
+2 Earthquake
+2 Pyroclasm
+24 Mountain

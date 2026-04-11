@@ -1,0 +1,19 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Whiptail
+
+4 Dromad Purebred
+4 Lightning Helix
+4 Rain of Embers
+4 Whiptail Moloch
+2 Boros Garrison
+2 Wall of Hope
+2 Sunforger
+3 Rukh Egg
+4 Zap
+2 Orims Thunder
+4 Vulshok Sorcerer
+2 Fountain of Renewal
+3 Searing Meditation
+11 Mountain
+9 Plains

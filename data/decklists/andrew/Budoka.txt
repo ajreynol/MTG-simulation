@@ -1,0 +1,21 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Budoka
+
+4 Dark Banishing
+4 Diabolic Edict
+2 Ashes to Ashes
+4 Afflict
+2 Crushing Canopy
+2 Walk the Plank
+4 Putrefy
+4 Pincher Beetles
+4 Humble Budoka
+4 Jolraels Centaur
+4 Sacred Wolf
+2 Rubbleback Rhino
+5 Swamp
+5 Forest
+4 Jungle Hallow
+4 Golgari Rot Farm
+2 Vivid Marsh

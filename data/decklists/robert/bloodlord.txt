@@ -1,0 +1,34 @@
+3 Affa Protector (OGW) 14
+1 Ajani's Pridemate (M19) 5
+1 Awe Strike (MRD) 6
+3 Blighted Steppe (BFZ) 232
+2 Bojuka Brigand (WWK) 51
+2 Defiant Bloodlord (PBFZ) 107 *F*
+4 Drana's Emissary (BFZ) 210
+2 Evolving Wilds (BFZ) 236
+2 Evolving Wilds (DSC) 274
+1 Expedition Envoy (BFZ) 24
+4 Feast of Flesh (CSP) 56
+1 Forsaken Sanctuary (C18) 247
+1 Hagra Diabolist (ZEN) 95
+1 Kalastria Healer (BFZ) 114
+1 Kor Bladewhirl (BFZ) 34
+3 Kor Scythemaster (OGW) 23
+1 Mortuary Mire (CLB) 900
+1 Nimana Sell-Sword (ZEN) 106
+2 Nyx-Fleece Ram (A25) 26
+2 Ondu War Cleric (OGW) 31
+1 Plains (PCA) 136
+1 Plains (BFZ) 254a
+2 Plains (BFZ) 252a
+1 Sandstone Bridge (BFZ) 243
+4 Serene Steward (BFZ) 46
+1 Sungrace Pegasus (M15) 38
+1 Swamp (CM2) 293
+1 Swamp (DDR) 70
+1 Swamp (DDR) 67
+1 Swamp (DDQ) 74
+1 Tainted Field (CMM) 1039
+4 Tandem Tactics (CLU) 76
+1 Vendetta (ROE) 130
+2 Zulaport Cutthroat (BLC) 190

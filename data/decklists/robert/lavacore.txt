@@ -1,0 +1,41 @@
+1 Bloodfire Expert (KTK) 101
+2 Brute Force (TSR) 157
+2 Dragon Fodder (MM3) 93
+1 Dragon Fodder (FDN) 535
+1 Dynacharge (MM3) 94
+1 Fall of the Hammer (CM2) 97
+1 Fiery Impulse (ORI) 145
+1 Goblin Rally (GK1) 30
+1 Goblinslide (KTK) 109
+1 Hammer of Purphoros (EOC) 88
+1 Hellrider (MM3) 98
+1 Impact Tremors (MOC) 285
+3 Incinerate (M12) 146
+2 Kindle (A25) 140
+1 Kolaghan Forerunners (DTK) 144
+1 Krenko's Enforcer (M15) 152
+4 Lavacore Elemental (PLC) 103
+1 Magma Spray (DDJ) 15
+1 Molten Birth (UMA) 140
+1 Mountain (CM2) 303
+1 Mountain (DDT) 61
+1 Mountain (ORI) 268
+1 Mountain (ORI) 266
+1 Mountain (ORI) 265
+1 Mountain (THS) 242
+1 Mountain (DDL) 38
+1 Mountain (DDK) 77
+1 Mountain (RTR) 269
+2 Mountain (RTR) 266
+1 Mountain (DDJ) 41
+3 Mountain (M20) 274
+1 Mountain (M20) 273
+3 Mountain (M21) 269
+1 Mountain (M21) 271
+1 Orcish Oriflamme (6ED) 197
+2 Outnumber (BFZ) 150
+2 Raid Bombardment (UMA) 142
+1 Soulsurge Elemental (ROE) 163
+1 Trumpet Blast (M19) 165
+2 Trumpet Blast (A25) 154
+4 Viashino Slaughtermaster (MM2) 133

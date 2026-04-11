@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:37:08.643Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "wumpus",
+  "deck_b": "Counterspell",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "wumpus": 0,
+    "Counterspell": 1,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=6aca3e34-4027-4aba-8462-d64859462576 players=\"wumpus_ai, Counterspell_ai\" result=\"wumpus_ai [0-1], Counterspell_ai [1-0]\""
+  ]
+}

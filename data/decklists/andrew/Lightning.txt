@@ -1,0 +1,18 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Lightning
+
+24 Mountain
+4 Kindle
+3 Incinerate
+2 Bolt of Keranos
+4 Searing Blood
+4 Disintegrate
+4 Shock
+3 Searing Spear
+1 Inferno
+1 Fork
+4 Craven Giant
+4 Lightning Bolt
+1 Cone of Flame
+1 Vances Blasting Canons

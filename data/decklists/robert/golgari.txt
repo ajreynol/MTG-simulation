@@ -1,0 +1,46 @@
+1 Abrupt Decay (GK1) 57
+1 Boneyard Wurm (UMA) 159
+1 Bottomless Pit (STH) 51
+1 Commune with the Gods (EMA) 162
+1 Dakmor Salvage (EOC) 156
+2 Deadly Grub (TSR) 108
+3 Deadly Recluse (CMM) 282
+1 Death's Presence (MIC) 137
+1 Doomgape (DDJ) 65
+1 Dreg Mangler (RTR) 158
+2 Elves of Deep Shadow (GK1) 56
+1 Elves of Deep Shadow (DRK) 76
+1 Eternal Witness (CM2) 136
+1 Forest (DDO) 65
+1 Forest (THS) 246
+1 Forest (HOP) 169
+1 Forest (MRD) 306
+1 Forest (MRD) 305
+1 Gleancrawler (DDJ) 64
+2 Gnaw to the Bone (ISD) 183
+2 Golgari Charm (UMA) 201
+1 Golgari Germination (DDJ) 70
+1 Golgari Grave-Troll (RVR) 144
+1 Golgari Guildgate (CLU) 235
+2 Golgari Guildgate (FDN) 689
+2 Golgari Keyrune (RTR) 229
+1 Golgari Rot Farm (ECC) 151
+1 Golgari Thug (UMA) 98
+1 Gravedigger (M19) 98
+1 Graverobber Spider (BNG) 122
+1 Jarad, Golgari Lich Lord (DDJ) 45 *F*
+1 Korozda Guildmage (GK1) 66
+1 Life from the Loam (MMA) 153
+3 Mulch (CMA) 128
+1 Nemesis of Mortals (THS) 163
+1 Plagued Rusalka (GK2) 32
+2 Putrefy (EOC) 124
+1 Putrid Leech (DDJ) 53
+1 Shambling Shell (RVR) 460
+2 Slitherhead (RVR) 226
+1 Stinkweed Imp (GK1) 53
+1 Svogthos, the Restless Tomb (CM2) 270
+3 Swamp (CMA) 302
+1 Swamp (M20) 271
+1 Treasured Find (GK1) 72
+1 Twilight's Call (DDJ) 76

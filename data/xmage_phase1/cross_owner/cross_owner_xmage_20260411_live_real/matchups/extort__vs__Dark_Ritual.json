@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:36:50.939Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "extort",
+  "deck_b": "Dark Ritual",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "extort": 1,
+    "Dark Ritual": 0,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=fc3f7a3d-82b5-4f83-8766-99707cbd8651 players=\"Dark Ritual_ai, extort_ai\" result=\"Dark Ritual_ai [0-1], extort_ai [1-0]\""
+  ]
+}

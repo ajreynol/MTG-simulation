@@ -1,0 +1,17 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Giants
+
+2 Giant Harbinger
+4 Rain of Embers
+4 Crush Underfoot
+2 Pyrohemia
+4 Blind-Spot Giant
+4 Thundercloud Shaman
+1 Borderland Behemoth
+1 Lowland Giant
+4 Stinkdrinker Daredevil
+4 Pyroclasm
+4 Giants Ire
+4 Bloodfray Giant
+22 Mountain

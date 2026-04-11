@@ -1,0 +1,31 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Dinosaurs
+
+3 Savage Twister
+1 Gishath Suns Avatar
+4 Pit Fight
+3 Thrash of Raptors
+2 Charging Monstrosaur
+1 Forerunner of the Empire
+2 Rile
+4 Nest Robber
+3 Sun-Crowned Hunters
+2 Otepec Huntmaster
+1 Raptor Hatchling
+1 Burning Sunds Avatar
+4 Ravenous Daggertooth
+2 Ranging Raptors
+2 Savage Stomp
+1 Drover of the Mighty
+1 Thundering Spineback
+1 Orazca Fillback
+1 Ghalta Primal Hunger
+1 Deathgore Scavenger
+3 Forest
+5 Mountain
+4 Gruul Turf
+3 Pinecrest Ridge
+1 Highland Weald
+3 Vivid Grove
+1 Vivid Crag

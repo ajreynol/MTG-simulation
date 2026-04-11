@@ -1,0 +1,35 @@
+3 Aquastrand Spider (MM2) 140
+2 Bioshift (GTC) 214
+3 Brushstrider (CN2) 177
+1 Burst of Strength (GTC) 115
+3 Cloudfin Raptor (GK2) 108
+2 Crocanura (RVR) 135
+2 Drakewing Krasis (GTC) 157
+1 Dream Stalker (TSR) 63
+3 Elusive Krasis (GK2) 116
+1 Forest (DDM) 88
+1 Forest (DDM) 87
+1 Forest (DDM) 85
+1 Forest (DDM) 84
+2 Forest (M21) 272
+2 Forest (M21) 273
+1 Gyre Sage (MOC) 300
+2 Hindervines (MOC) 301
+1 Island (CM2) 292
+3 Island (CMA) 293
+2 Island (DDS) 28
+1 Island (C15) 329
+1 Island (M21) 265
+1 Island (M21) 263
+4 Kiora's Follower (LCC) 273
+2 Murmuring Phantasm (DGM) 15
+1 Serendib Sorcerer (C17) 93
+1 Shambleshark (GTC) 193
+1 Simic Guildgate (MM3) 248
+1 Simic Guildgate (FDN) 695
+1 Simic Keyrune (C15) 265
+4 Simic Manipulator (GTC) 50
+1 Steady Progress (MM2) 58
+1 Thrive (PCY) 129
+2 Thrummingbird (CMM) 858
+1 Wasteland Viper (RVR) 160

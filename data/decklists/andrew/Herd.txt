@@ -1,0 +1,24 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Herd
+
+2 Soul Warden
+4 Rootborn Defenses
+1 Growing Rites of Itlimoc
+4 Avacyns Pilgrim
+1 Aura Shards
+4 Raise the Alarm
+4 Ashcoat Bear
+2 Essence Warden
+4 Dryad Arbor
+4 Chatter of the Squirrel
+3 Herd Gnarr
+2 Mantle of Leadership
+4 Call of the Herd
+2 Sundering Growth
+3 Growing Ranks
+1 Collective Blessing
+2 Selesnya Sanctuary
+8 Plains
+4 Forest
+1 Vitu-Ghazi the City-Tree

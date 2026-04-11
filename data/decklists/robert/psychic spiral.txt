@@ -1,0 +1,28 @@
+1 Cancel (PCA) 15
+4 Chronic Flooding (RTR) 32
+1 Counterspell (7ED) 67
+3 Counterspell (TMP) 57
+1 Deranged Assistant (INR) 61
+2 Dispel (RTR) 36
+2 Disrupt (WTH) 37
+1 Dream Tides (VIS) 31
+1 Essence Scatter (DDT) 6
+4 Fog Bank (FDN) 591
+1 Gomazoa (CMD) 48
+1 Island (CM2) 292
+4 Island (CMA) 293
+1 Island (DDO) 61
+1 Island (DDM) 37
+5 Island (M21) 264
+6 Island (M21) 265
+2 Island (M21) 263
+1 Memory Lapse (DDM) 24
+2 Mirror-Mad Phantasm (ISD) 68
+1 Negate (ORI) 65
+2 Propaganda (CMD) 55
+4 Psychic Spiral (RTR) 47
+4 Rhystic Study (PCY) 45
+1 Soothsaying (MMQ) 104
+2 Telepathy (M10) 74
+1 Traumatize (M14) 77
+1 Vortex Elemental (BNG) 56

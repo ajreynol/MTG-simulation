@@ -1,0 +1,22 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Time Lapse
+
+1 Settle the Wreckage
+4 Calciderm
+4 Deft Duelist
+4 Azorius Charm
+1 Fall of the Gavel
+4 Time Ebb
+2 Ransack
+4 Calcite Snapper
+4 Portent
+2 Spin into Myth
+1 Scroll Thief
+4 Memory Lapse
+2 Repel
+1 Cyclonic Rift
+1 Azcanta, the Sunken Ruin
+10 Island
+7 Plains
+4 Azorius Chancery

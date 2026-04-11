@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:36:33.145Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "Wolfpack",
+  "deck_b": "Power Surge",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "Wolfpack": 0,
+    "Power Surge": 1,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=c77b0275-5914-423c-9250-5a7b12572824 players=\"Power Surge_ai, Wolfpack_ai\" result=\"Power Surge_ai [1-0], Wolfpack_ai [0-1]\""
+  ]
+}

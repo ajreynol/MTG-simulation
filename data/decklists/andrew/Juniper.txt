@@ -1,0 +1,23 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Juniper
+
+3 Juniper Order Ranger
+2 Conclave Phalanx
+1 Temple Garden
+2 Overwhelm
+4 Essence Warden
+4 Soul Warden
+2 Rootborn Defenses
+1 Grove of the Guardian
+3 Selesnya Guildgate
+4 Selesnya Evangel
+1 Darien King of Kjeldor
+2 Sundering Growth
+4 Fists of Ironwood
+2 Ivy Lane Denizen
+4 Druids Deliverance
+4 Scatter the Seeds
+2 Elvish Visonary
+8 Forest
+7 Plains

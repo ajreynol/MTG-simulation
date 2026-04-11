@@ -1,0 +1,19 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Pariah
+
+4 Pariah
+20 Plains
+4 Nomads en-Kor
+4 Warrior en-Kor
+3 Zealot il-Vec
+4 Dawn Elemental
+2 Soltari Monk
+4 Pentarch Ward
+2 Soltari Priest
+4 Soltari Trooper
+3 Disenchant
+1 Nomad Mythamaker
+3 Spirit en-Kor
+1 Voice of All
+1 Argentum Armor

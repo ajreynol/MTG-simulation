@@ -1,0 +1,22 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Tetravus
+
+4 Mask of the Mimic
+4 Counterspell
+4 Cloud Spirit
+4 Zephir Falcon
+4 Favorable Winds
+2 Dominating Licid
+1 Sol Ring
+2 Control Magic
+1 Time Warp
+2 Urzas Tower
+2 Urzas Mine
+3 Urzas Power Plant
+16 Island
+2 Clone
+1 Copy Artifact
+1 Apprentice Wizard
+3 Helm of Possession
+4 Tetravus

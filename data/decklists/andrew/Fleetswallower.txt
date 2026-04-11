@@ -1,0 +1,21 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Fleetswallower
+
+4 Thought Scour
+4 Thornwood Falls
+4 Mind Sculpt
+4 Psychic Corrosion
+4 Simic Growth Chamber
+3 Dream Fracture
+4 Arcane Denial
+4 Vision Skeins
+1 Grindclock
+2 Wall of Roots
+1 Primal Amulet
+2 Fleet Swallower
+4 Fog
+4 Recollect
+3 Fog Bank
+3 Forest
+9 Island

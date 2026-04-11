@@ -1,0 +1,26 @@
+4 Brood Birthing (ROE) 138
+4 Broodwarden (ROE) 181
+4 Druid's Deliverance (MM3) 124
+1 Echoing Courage (A25) 166
+3 Emrakul's Hatcher (DDP) 59
+1 Fog (EMA) 167
+2 Forest (DDM) 87
+1 Forest (DDM) 85
+1 Forest (DDM) 84
+1 Forest (M14) 249
+2 Forest (M21) 272
+1 Forest (M21) 273
+1 Forest (M21) 274
+1 Forest (FDN) 281
+3 Growth Spasm (MIC) 139
+3 Kozilek's Predator (CMM) 301
+4 Might of the Masses (2XM) 176
+1 Mountain (DDK) 75
+2 Mountain (M20) 274
+1 Mountain (M21) 270
+2 Mountain (M21) 269
+4 Mountain (M21) 271
+4 Nest Invader (PCA) 69
+1 Rugged Highlands (FDN) 265
+4 Spawning Breath (ROE) 164
+4 Ulamog's Crusher (M3C) 161

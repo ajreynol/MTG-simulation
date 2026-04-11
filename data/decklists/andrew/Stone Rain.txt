@@ -1,0 +1,25 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Stone Rain
+
+7 Swamp
+10 Mountain
+2 Bloodfell Caves
+2 Rakdos Carnarium
+1 Strip Mine
+1 Wasteland
+3 Demolish
+4 Stone Rain
+3 Flowstone Giant
+4 Gore-House Chainwalker
+1 Flowstone Flood
+1 Seismic Spike
+1 Regathan Firecat
+3 Guttershipe
+4 Wrecking Ball
+3 Rekdos Shread-Freak
+1 Fumarole
+3 Dark Banishing
+3 Choking Sands
+2 Rain of Tears
+1 Demonic Hordes

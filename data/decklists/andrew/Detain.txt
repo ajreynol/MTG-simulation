@@ -1,0 +1,25 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Detain
+
+4 Azorius Chancery
+2 Azorius Guildgate
+7 Plains
+8 Island
+4 Martial Law
+4 Azorius Arrester
+2 Azorius Justiciar
+1 Gideons Lawkeeper
+2 Minister of Impediments
+4 Lyev Skyknight
+4 Dramatic Rescue
+1 Skymark Roc
+1 Azorius Charm
+1 Spinxs Revelation
+1 Detention Sphere
+1 Restore the Peace
+1 New Prahv Guildmage
+2 Stealer of Secrets
+4 Inaction Injunction
+4 Faerie Impostpr
+2 Soulworn Spirit

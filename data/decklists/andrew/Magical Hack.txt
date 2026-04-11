@@ -1,0 +1,30 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Magical Hack
+
+1 Circle of Protection: White
+1 Circle of Protection: Red
+1 Circle of Protection: Green
+1 Circle of Protection: Blue
+1 Circle of Protection: Black
+4 Karma
+2 Light of Day
+3 Disenchant
+2 Swords to Plowshares
+2 Northern Paladin
+4 Cancel
+4 Magical Hack
+2 Wrath of Marit Lage
+1 Volcanic Eruption
+3 Sleight of Mind
+1 Merchant Scroll
+2 Alter Reality
+6 Island
+3 Plains
+4 Ruins of Trokair
+1 Svyelunite Temple
+2 Adakar Wastes
+2 Boreal Shelf
+2 New Benalia
+3 Lonely Sandbar
+2 Secluded Steppe

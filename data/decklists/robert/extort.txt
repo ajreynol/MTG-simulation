@@ -1,0 +1,36 @@
+1 Basilica Guards (RVR) 7
+2 Basilica Screecher (CLU) 105
+1 Blind Obedience (RVR) 9
+1 Brainwash (4ED) 11
+1 Cathedral Sanctifier (DDQ) 3
+1 Cloudshift (A25) 7
+1 Debt to the Deathless (RVR) 176
+3 Dutiful Thrull (GTC) 11
+4 Kingpin's Pet (GTC) 173
+1 Knight of Obligation (GTC) 18
+1 Mortal's Ardor (DDO) 19
+1 Orzhov Charm (GK2) 42
+1 Pacifism (BBD) 101
+2 Plains (CMA) 289
+1 Plains (CMA) 288
+2 Plains (DDN) 38
+2 Plains (DDK) 39
+1 Plains (M13) 233
+3 Plains (M21) 260
+1 Plains (M21) 262
+3 Reassembling Skeleton (TDC) 195
+1 Shielded Passage (GTC) 24
+1 Swamp (DDQ) 74
+1 Swamp (DDM) 80
+1 Swamp (M13) 239
+3 Swamp (M21) 267
+2 Swamp (FDN) 276
+3 Syndic of Tithes (CLU) 74
+2 Syndicate Enforcer (CLU) 123
+2 Thrull Parasite (GTC) 81
+2 Tithe Drinker (C17) 200
+1 Trained Caracal (RTR) 27
+1 Treasury Thrull (GK2) 46
+4 Vendetta (ROE) 130
+1 Wall of Omens (TDC) 138
+1 Zealous Persecution (EMA) 213

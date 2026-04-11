@@ -1,0 +1,19 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Power Surge
+# Note: Remove Disintegrate, Add 2 Gore-House Chainwalker
+
+21 Mountain
+4 Fireball
+4 Disintegrate
+4 Power Surge
+4 Citadel of Pain
+2 Rolling Thunder
+1 Ancient Runes
+2 Mana Flare
+3 Shivan Dragon
+2 Rock Hydra
+4 Furnace Spirit
+2 Firefly
+4 Gore-House Chainwalker
+3 Flamekin Brawler

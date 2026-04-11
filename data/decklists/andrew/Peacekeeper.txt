@@ -1,0 +1,28 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Peacekeeper
+
+1 Clone
+1 Vesuvian Doppelganger
+2 Serra Angel
+1 Braingeyser
+4 Quirion Elves
+3 Birds of Paradise
+2 Disenchant
+2 Rampant Growth
+1 Wild Growth
+2 Mahamoti Djinn
+2 Arcane Denial
+2 Icy Manipulator
+2 Phelddagrif
+4 Storm Spirit
+2 Deflection
+1 To Arms
+2 Control Magic
+1 Prismatic Boom
+4 Natures Chosen
+1 Thalakos Lowlands
+1 Vec Townships
+9 Forest
+5 Island
+5 Plains

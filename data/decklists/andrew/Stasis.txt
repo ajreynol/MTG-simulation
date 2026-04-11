@@ -1,0 +1,20 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Stasis
+# Note: Add Counterspell
+
+21 Island
+2 Yotian Soldier
+4 Zephir Falcon
+4 Bay Falcon
+3 Sirens Call
+2 Dissipate
+2 Boomerang
+4 Bonesplitter
+2 Flood
+2 Mana Short
+3 Remove Soul
+1 Turnabout
+3 Mana Leak
+3 Counterspell
+4 Stasis

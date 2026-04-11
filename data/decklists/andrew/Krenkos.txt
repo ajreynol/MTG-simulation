@@ -1,0 +1,20 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Krenkos
+
+4 Boros Garrison
+7 Plains
+9 Mountain
+2 Raise the Alarm
+3 Rootborn Defenses
+2 Veteran Armorer
+3 Phantom General
+4 Soul Warden
+4 Dragon Fodder
+4 Krenkos Command
+4 Dynacharge
+4 Mob Justice
+2 Mogg Infestation
+4 Young Pyromancer
+1 Tilonallis Summoner
+3 Empty the Warrens

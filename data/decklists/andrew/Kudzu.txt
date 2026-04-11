@@ -1,0 +1,27 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Kudzu
+
+8 Forest
+7 Swamp
+2 Golgari Keyrun
+3 Overgrown Tomb
+2 Golgari Guildgate
+3 Drudge Beetle
+4 Vinelasher Kudzu
+2 Gatecreeper Vine
+1 Rampant Growth
+1 Deaths Presence
+4 Grisly Salvage
+1 Dark Heart of the Wood
+2 Dereg Mangler
+3 Corpsejack Menace
+4 Slitherhead
+2 Trestle Troll
+3 Putrefy
+2 Jarads Orders
+1 Golgari Charm
+2 Lotleth Troll
+1 Korozda Guildmage
+1 Treasured Find
+1 Abrupt Decay

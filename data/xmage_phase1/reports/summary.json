@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-04-11T14:55:48+00:00",
+  "match_files": 8,
+  "total_games": 8,
+  "round_robin_files": 0,
+  "bracket_files": 0,
+  "other_files": 8,
+  "report_md": "/Users/robertmonroe/Documents/MTG/mtg-xmage-sim/data/xmage_phase1/reports/xmage_report.md",
+  "rankings_tsv": "/Users/robertmonroe/Documents/MTG/mtg-xmage-sim/data/xmage_phase1/reports/current_xmage_rankings.tsv",
+  "alltime_tsv": "/Users/robertmonroe/Documents/MTG/mtg-xmage-sim/data/xmage_phase1/reports/xmage_alltime.tsv",
+  "workbook": "/Users/robertmonroe/Documents/MTG/mtg-xmage-sim/magic-stats/magic-ratings-xmage-only.xlsx"
+}

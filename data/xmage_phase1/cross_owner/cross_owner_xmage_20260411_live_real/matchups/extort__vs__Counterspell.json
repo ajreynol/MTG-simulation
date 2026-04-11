@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-11T14:36:43.190Z",
+  "host": "127.0.0.1",
+  "port": 17171,
+  "deck_a": "extort",
+  "deck_b": "Counterspell",
+  "player_type_a": "Computer - mad",
+  "player_type_b": "Computer - mad",
+  "ai_profile_a": 1,
+  "ai_profile_b": 1,
+  "games_requested": 1,
+  "wins": {
+    "extort": 1,
+    "Counterspell": 0,
+    "unknown": 0
+  },
+  "details": [
+    "game=1 matchId=c8b16830-16f6-47b3-a8f9-961184fe22ba players=\"extort_ai, Counterspell_ai\" result=\"extort_ai [1-0], Counterspell_ai [0-1]\""
+  ]
+}

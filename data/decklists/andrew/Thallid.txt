@@ -1,0 +1,17 @@
+# Owner: Andrew
+# Source workbook: Andrew magic-decks.xlsx
+# Deck name: Thallid
+
+4 Druids Deliverance
+3 Psychotrope Thallid
+4 Thorn Thallid
+4 Thallid
+3 Strength in Numbers
+4 Sporesower Thallid
+2 Savage Thallid
+4 Essence Warden
+2 Thallid Generator
+1 Sporoloth Ancient
+4 Pendelhaven Elder
+4 Scatter the Seeds
+21 Forest
