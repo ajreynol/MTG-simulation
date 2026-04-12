@@ -38,45 +38,50 @@ That means:
 
 ## Quick Start
 
-1. Install Java 8.
-2. Download/extract XMage 1.4.58 somewhere on the machine.
-3. Either:
-   - symlink or copy XMage to `./xmage` inside the repo, or
-   - pass `--xmage-dir /path/to/xmage` when running the matrix tool.
-4. Start the server:
+1. Run the dependency installer:
 
 ```bash
-tools/start_xmage_server_with_collectors.sh /path/to/xmage/mage-server
+./configure.sh
 ```
 
-5. Build ratings from the saved real-result JSONs:
+This downloads repo-local Python, Java 8, and XMage dependencies into ignored local runtime folders when needed.
+
+2. Start the server:
 
 ```bash
-python3 tools/xmage_reporting.py
+tools/start_xmage_server_with_collectors.sh
 ```
 
-6. Run a real Robert-vs-Andrew matrix using the current top Robert decks from the workbook:
+3. Build ratings from the saved real-result JSONs:
 
 ```bash
-python3 tools/run_cross_owner_xmage_matrix.py \
+source .deps/env.sh
+"$PYTHON_BIN" tools/xmage_reporting.py
+```
+
+If you already have Python 3.11+ installed globally, `python3 tools/xmage_reporting.py` is fine too.
+
+4. Run a real Robert-vs-Andrew matrix using the current top Robert decks from the workbook:
+
+```bash
+"$PYTHON_BIN" tools/run_cross_owner_xmage_matrix.py \
   --label cross_owner_live \
-  --xmage-dir /path/to/xmage \
   --host 127.0.0.1 \
   --andrew-decks Counterspell "Dark Ritual" "Power Surge" Giants Thallid
 ```
 
-7. Run one real matchup with the simple wrapper Andrew asked for:
+5. Run one real matchup with the simple wrapper Andrew asked for:
 
 ```bash
-./run infect "Dark Ritual" --xmage-dir /path/to/xmage
+./run infect "Dark Ritual"
 ```
 
 That command prints a single winner-first CSV line such as `infect,Dark Ritual` or `Dark Ritual,infect`.
 
-8. Turn on live XMage output when you want to inspect a run:
+6. Turn on live XMage output when you want to inspect a run:
 
 ```bash
-./run infect "Dark Ritual" --xmage-dir /path/to/xmage -debug
+./run infect "Dark Ritual" -debug
 ```
 
 ## Notes
@@ -123,5 +128,27 @@ The small-history path is intentionally simple:
 You can rebuild those reports manually at any time with:
 
 ```bash
-python3 tools/matchup_db.py report
+source .deps/env.sh
+"$PYTHON_BIN" tools/matchup_db.py report
 ```
+
+## Named Databases
+
+Create a fresh deck matchup database from the current `data/decklists/**/*.txt` files:
+
+```bash
+./db_mk sandbox
+```
+
+That creates `data/sandbox/matchups.sqlite`, stores every deck with an initial Elo of `1000.0`, and initializes the all-pairs win matrix to zero without running any matchups.
+
+Inspect it with:
+
+```bash
+./db_inspect sandbox
+./db_inspect sandbox --decks
+./db_inspect sandbox --elo
+./db_inspect sandbox --matchup infect "Dark Ritual"
+```
+
+Use `owner:deck` or a listed deck id if a plain deck name is ambiguous, for example `robert:infect` or `andrew_Dark_Ritual`.

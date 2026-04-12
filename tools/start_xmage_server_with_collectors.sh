@@ -7,7 +7,13 @@ SERVER_DIR="${1:-$ROOT_DIR/xmage/mage-server}"
 SERVER_JAR="$SERVER_DIR/lib/mage-server-1.4.58.jar"
 DEFAULT_JAVA="$SERVER_DIR/../../java/jre1.8.0_201.jre/Contents/Home/bin/java"
 if [[ ! -x "$DEFAULT_JAVA" ]]; then
-  DEFAULT_JAVA="$(command -v java || true)"
+  if [[ -x "$ROOT_DIR/java/temurin8-jdk/bin/java" ]]; then
+    DEFAULT_JAVA="$ROOT_DIR/java/temurin8-jdk/bin/java"
+  elif [[ -x "$ROOT_DIR/java/temurin8-jdk/bin/java.exe" ]]; then
+    DEFAULT_JAVA="$ROOT_DIR/java/temurin8-jdk/bin/java.exe"
+  else
+    DEFAULT_JAVA="$(command -v java || true)"
+  fi
 fi
 JAVA_BIN="${JAVA_BIN:-$DEFAULT_JAVA}"
 

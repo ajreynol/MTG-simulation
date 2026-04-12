@@ -4,6 +4,7 @@ __pycache__/
 *.class
 
 # Local runtimes are intentionally not versioned
+.deps/
 xmage/
 java/
 local_xmage_*/

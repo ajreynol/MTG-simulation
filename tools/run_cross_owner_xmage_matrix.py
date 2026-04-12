@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import defaultdict
@@ -12,6 +14,42 @@ from pathlib import Path
 
 DEFAULT_ANDREW_DECKS = ["Counterspell", "Dark Ritual", "Power Surge", "Giants", "Thallid"]
 NS = {"a": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+
+
+def bash_path(path: Path | str) -> str:
+    value = str(path)
+    if os.name != "nt":
+        return value
+    resolved = Path(value)
+    try:
+        value = str(resolved.resolve())
+    except OSError:
+        value = str(resolved)
+    match = re.match(r"^([A-Za-z]):[\\/](.*)$", value)
+    if match:
+        drive = match.group(1).lower()
+        rest = match.group(2).replace("\\", "/")
+        return f"/{drive}/{rest}"
+    return value.replace("\\", "/")
+
+
+def find_bash() -> str:
+    bash = shutil.which("bash")
+    if bash:
+        return bash
+    for candidate in (
+        Path("C:/Program Files/Git/bin/bash.exe"),
+        Path("C:/Program Files/Git/usr/bin/bash.exe"),
+    ):
+        if candidate.exists():
+            return str(candidate)
+    raise FileNotFoundError("bash not found. Install Git Bash or run ./configure.sh from a shell that provides bash.")
+
+
+def shell_script_cmd(script: Path, args: list[str]) -> list[str]:
+    if os.name != "nt":
+        return [str(script), *args]
+    return [find_bash(), bash_path(script), *args]
 
 
 def normalize_name(value: str) -> str:
@@ -185,7 +223,7 @@ def stage_decks(
 
 def export_decks(root: Path, source_dir: Path, export_dir: Path, min_size: int) -> None:
     cmd = [
-        "python3",
+        sys.executable,
         str(root / "tools/xmage_phase1.py"),
         "export-decks",
         "--source-dir",
@@ -260,12 +298,16 @@ def run_matrix(
     args,
 ):
     xmage_dir = Path(args.xmage_dir)
+    if not xmage_dir.is_absolute():
+        xmage_dir = root / xmage_dir
+    root_value = bash_path(root) if os.name == "nt" else str(root)
+    xmage_value = bash_path(xmage_dir) if os.name == "nt" else str(xmage_dir)
     env = {
-        **dict(**subprocess.os.environ),
-        "ROOT_DIR": str(root),
-        "XMAGE_DIR": str(xmage_dir),
-        "XMAGE_SERVER_DIR": str(xmage_dir / "mage-server"),
-        "MAGE_CLIENT_LIB": str(xmage_dir / "mage-client" / "lib"),
+        **dict(os.environ),
+        "ROOT_DIR": root_value,
+        "XMAGE_DIR": xmage_value,
+        "XMAGE_SERVER_DIR": f"{xmage_value}/mage-server",
+        "MAGE_CLIENT_LIB": f"{xmage_value}/mage-client/lib",
     }
     if args.java_bin:
         env["JAVA_BIN"] = args.java_bin
@@ -286,8 +328,7 @@ def run_matrix(
         for andrew_row in andrew_selected:
             andrew_export = export_dir / Path(andrew_row["staged_path"]).name
             out_json = match_dir / f"{safe_name(my_row['deck'])}__vs__{safe_name(andrew_row['deck'])}.json"
-            cmd = [
-                str(root / "tools/run_xmage_ai_batch.sh"),
+            batch_args = [
                 "--host",
                 args.host,
                 "--port",
@@ -317,6 +358,7 @@ def run_matrix(
                 "--out-json",
                 str(out_json),
             ]
+            cmd = shell_script_cmd(root / "tools/run_xmage_ai_batch.sh", batch_args)
             try:
                 subprocess.run(cmd, cwd=str(root), check=True, env=env)
                 payload = json.loads(out_json.read_text(encoding="utf-8"))

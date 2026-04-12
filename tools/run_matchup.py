@@ -18,6 +18,42 @@ OWNER_DIRS = {
 }
 
 
+def bash_path(path: Path | str) -> str:
+    value = str(path)
+    if os.name != "nt":
+        return value
+    resolved = Path(value)
+    try:
+        value = str(resolved.resolve())
+    except OSError:
+        value = str(resolved)
+    match = re.match(r"^([A-Za-z]):[\\/](.*)$", value)
+    if match:
+        drive = match.group(1).lower()
+        rest = match.group(2).replace("\\", "/")
+        return f"/{drive}/{rest}"
+    return value.replace("\\", "/")
+
+
+def find_bash() -> str:
+    bash = shutil.which("bash")
+    if bash:
+        return bash
+    for candidate in (
+        Path("C:/Program Files/Git/bin/bash.exe"),
+        Path("C:/Program Files/Git/usr/bin/bash.exe"),
+    ):
+        if candidate.exists():
+            return str(candidate)
+    raise FileNotFoundError("bash not found. Install Git Bash or run ./configure.sh from a shell that provides bash.")
+
+
+def shell_script_cmd(script: Path, args: list[str]) -> list[str]:
+    if os.name != "nt":
+        return [str(script), *args]
+    return [find_bash(), bash_path(script), *args]
+
+
 def normalize_name(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.lower())
 
@@ -101,7 +137,7 @@ def stage_source_decks(run_dir: Path, deck_a: dict[str, str], deck_b: dict[str, 
 
 def export_decks(root: Path, source_dir: Path, export_dir: Path, min_size: int) -> None:
     cmd = [
-        "python3",
+        sys.executable,
         str(root / "tools/xmage_phase1.py"),
         "export-decks",
         "--source-dir",
@@ -116,12 +152,14 @@ def export_decks(root: Path, source_dir: Path, export_dir: Path, min_size: int) 
 
 
 def build_env(root: Path, xmage_dir: Path, java_bin: str, javac_bin: str) -> dict[str, str]:
+    root_value = bash_path(root) if os.name == "nt" else str(root)
+    xmage_value = bash_path(xmage_dir) if os.name == "nt" else str(xmage_dir)
     env = {
         **dict(os.environ),
-        "ROOT_DIR": str(root),
-        "XMAGE_DIR": str(xmage_dir),
-        "XMAGE_SERVER_DIR": str(xmage_dir / "mage-server"),
-        "MAGE_CLIENT_LIB": str(xmage_dir / "mage-client" / "lib"),
+        "ROOT_DIR": root_value,
+        "XMAGE_DIR": xmage_value,
+        "XMAGE_SERVER_DIR": f"{xmage_value}/mage-server",
+        "MAGE_CLIENT_LIB": f"{xmage_value}/mage-client/lib",
     }
     if java_bin:
         env["JAVA_BIN"] = java_bin
@@ -239,8 +277,7 @@ def main() -> None:
     out_json = run_dir / "result.json"
     log_path = run_dir / "runner.log"
     env = build_env(root, xmage_dir, args.java_bin, args.javac_bin)
-    cmd = [
-        str(root / "tools/run_xmage_ai_batch.sh"),
+    batch_args = [
         "--host",
         args.host,
         "--port",
@@ -270,6 +307,7 @@ def main() -> None:
         "--out-json",
         str(out_json),
     ]
+    cmd = shell_script_cmd(root / "tools/run_xmage_ai_batch.sh", batch_args)
 
     run_batch(cmd=cmd, root=root, env=env, log_path=log_path, debug=args.debug)
 

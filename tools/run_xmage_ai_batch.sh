@@ -8,12 +8,55 @@ XMAGE_SERVER_DIR="${XMAGE_SERVER_DIR:-$XMAGE_DIR/mage-server}"
 MAGE_CLIENT_LIB="${MAGE_CLIENT_LIB:-$XMAGE_DIR/mage-client/lib}"
 JAVA_SRC="${JAVA_SRC:-$ROOT_DIR/tools/XMageAIBatchRunner.java}"
 JAVA_OUT_DIR="${JAVA_OUT_DIR:-$ROOT_DIR/tools}"
-XMAGE_BASE_DIR="$(cd "$XMAGE_DIR/.." && pwd)"
-JAVA_BIN_DEFAULT="$XMAGE_BASE_DIR/java/jre1.8.0_201.jre/Contents/Home/bin/java"
-if [[ ! -x "$JAVA_BIN_DEFAULT" ]]; then
-  JAVA_BIN_DEFAULT="$(command -v java || true)"
-fi
-JAVAC_BIN_DEFAULT="$(command -v javac)"
+XMAGE_BASE_DIR="$(cd "$(dirname "$XMAGE_DIR")" && pwd)"
+LOCAL_JDK_DIR="$ROOT_DIR/java/temurin8-jdk"
+
+find_java_bin() {
+  if [[ -x "$LOCAL_JDK_DIR/bin/java" ]]; then
+    printf '%s\n' "$LOCAL_JDK_DIR/bin/java"
+  elif [[ -x "$LOCAL_JDK_DIR/bin/java.exe" ]]; then
+    printf '%s\n' "$LOCAL_JDK_DIR/bin/java.exe"
+  elif [[ -x "$XMAGE_BASE_DIR/java/jre1.8.0_201.jre/Contents/Home/bin/java" ]]; then
+    printf '%s\n' "$XMAGE_BASE_DIR/java/jre1.8.0_201.jre/Contents/Home/bin/java"
+  else
+    command -v java || true
+  fi
+}
+
+find_javac_bin() {
+  if [[ -x "$LOCAL_JDK_DIR/bin/javac" ]]; then
+    printf '%s\n' "$LOCAL_JDK_DIR/bin/javac"
+  elif [[ -x "$LOCAL_JDK_DIR/bin/javac.exe" ]]; then
+    printf '%s\n' "$LOCAL_JDK_DIR/bin/javac.exe"
+  else
+    command -v javac || true
+  fi
+}
+
+classpath_sep() {
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) printf ';' ;;
+    *) printf ':' ;;
+  esac
+}
+
+java_path() {
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+      if command -v cygpath >/dev/null 2>&1; then
+        cygpath -w "$1"
+      else
+        printf '%s\n' "$1"
+      fi
+      ;;
+    *)
+      printf '%s\n' "$1"
+      ;;
+  esac
+}
+
+JAVA_BIN_DEFAULT="$(find_java_bin)"
+JAVAC_BIN_DEFAULT="$(find_javac_bin)"
 JAVA_BIN="${JAVA_BIN:-$JAVA_BIN_DEFAULT}"
 JAVAC_BIN="${JAVAC_BIN:-$JAVAC_BIN_DEFAULT}"
 
@@ -33,20 +76,26 @@ if [[ ! -x "$JAVA_BIN" ]]; then
   echo "Java runtime not found/executable: $JAVA_BIN" >&2
   exit 1
 fi
-if [[ -z "$JAVAC_BIN" || ! -x "$JAVAC_BIN" ]]; then
-  echo "javac not found. Set JAVAC_BIN to a valid compiler path." >&2
-  exit 1
-fi
 
 CLASS_FILE="$JAVA_OUT_DIR/XMageAIBatchRunner.class"
 if [[ ! -f "$CLASS_FILE" || "$JAVA_SRC" -nt "$CLASS_FILE" ]]; then
+  if [[ -z "$JAVAC_BIN" || ! -x "$JAVAC_BIN" ]]; then
+    echo "javac not found. Run ./configure.sh or set JAVAC_BIN to a valid compiler path." >&2
+    exit 1
+  fi
+  CLIENT_LIB_CP="$(java_path "$MAGE_CLIENT_LIB")/*"
+  JAVA_OUT_CP="$(java_path "$JAVA_OUT_DIR")"
+  JAVA_SRC_PATH="$(java_path "$JAVA_SRC")"
   if "$JAVAC_BIN" --help 2>&1 | grep -q -- '--release'; then
-    "$JAVAC_BIN" --release 8 -cp "$MAGE_CLIENT_LIB/*" -d "$JAVA_OUT_DIR" "$JAVA_SRC"
+    "$JAVAC_BIN" --release 8 -cp "$CLIENT_LIB_CP" -d "$JAVA_OUT_CP" "$JAVA_SRC_PATH"
   else
-    "$JAVAC_BIN" -source 8 -target 8 -cp "$MAGE_CLIENT_LIB/*" -d "$JAVA_OUT_DIR" "$JAVA_SRC"
+    "$JAVAC_BIN" -source 8 -target 8 -cp "$CLIENT_LIB_CP" -d "$JAVA_OUT_CP" "$JAVA_SRC_PATH"
   fi
 fi
 
 # Run from XMage server dir so CardRepository reads the populated server cards DB.
 cd "$XMAGE_SERVER_DIR"
-exec "$JAVA_BIN" -cp "$MAGE_CLIENT_LIB/*:$JAVA_OUT_DIR" XMageAIBatchRunner "$@"
+CP_SEP="$(classpath_sep)"
+MAGE_CLIENT_CP="$(java_path "$MAGE_CLIENT_LIB")/*"
+JAVA_OUT_CP="$(java_path "$JAVA_OUT_DIR")"
+exec "$JAVA_BIN" -cp "$MAGE_CLIENT_CP${CP_SEP}$JAVA_OUT_CP" XMageAIBatchRunner "$@"
