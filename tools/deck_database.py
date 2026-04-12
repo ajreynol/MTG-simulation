@@ -3,15 +3,20 @@ import argparse
 import hashlib
 import itertools
 import json
+import random
 import re
 import sqlite3
+import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+import run_matchup
+
 
 INITIAL_ELO = 1000.0
+ELO_K = 20.0
 SCHEMA_VERSION = "1"
 
 
@@ -45,8 +50,31 @@ CREATE TABLE IF NOT EXISTS matchups (
     CHECK (wins_b >= 0)
 );
 
+CREATE TABLE IF NOT EXISTS matchup_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL,
+    label TEXT NOT NULL,
+    deck_a_id TEXT NOT NULL,
+    deck_b_id TEXT NOT NULL,
+    wins_a INTEGER NOT NULL,
+    wins_b INTEGER NOT NULL,
+    winner_id TEXT NOT NULL,
+    loser_id TEXT NOT NULL,
+    elo_a_before REAL NOT NULL,
+    elo_b_before REAL NOT NULL,
+    elo_a_after REAL NOT NULL,
+    elo_b_after REAL NOT NULL,
+    games_requested INTEGER NOT NULL,
+    wins_needed INTEGER NOT NULL,
+    result_json TEXT NOT NULL,
+    debug_log TEXT NOT NULL,
+    FOREIGN KEY (deck_a_id) REFERENCES decks(id),
+    FOREIGN KEY (deck_b_id) REFERENCES decks(id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_decks_name ON decks(name);
 CREATE INDEX IF NOT EXISTS idx_decks_owner_name ON decks(owner, name);
+CREATE INDEX IF NOT EXISTS idx_matchup_runs_created_at ON matchup_runs(created_at, id);
 """
 
 
@@ -143,7 +171,9 @@ def connect_existing(db_path: Path) -> sqlite3.Connection:
         raise FileNotFoundError(f"Database not found: {db_path}")
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode = TRUNCATE")
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.executescript(SCHEMA)
     return conn
 
 
@@ -222,6 +252,93 @@ def fetch_decks(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     ).fetchall()
 
 
+def sync_current_decklists(conn: sqlite3.Connection, root: Path) -> dict[str, object]:
+    current_decks = scan_decklists(root / "data" / "decklists")
+    existing_rows = conn.execute(
+        """
+        SELECT id, rel_path
+        FROM decks
+        ORDER BY rel_path
+        """
+    ).fetchall()
+    existing_by_rel = {str(row["rel_path"]): str(row["id"]) for row in existing_rows}
+    current_by_rel = {deck.rel_path: deck for deck in current_decks}
+
+    missing = sorted(set(existing_by_rel) - set(current_by_rel))
+    if missing:
+        formatted = ", ".join(missing)
+        raise ValueError(f"Deck files previously recorded in the database are missing from data/decklists: {formatted}")
+
+    id_mismatches = [
+        (rel_path, existing_by_rel[rel_path], current_by_rel[rel_path].id)
+        for rel_path in sorted(set(existing_by_rel) & set(current_by_rel))
+        if existing_by_rel[rel_path] != current_by_rel[rel_path].id
+    ]
+    if id_mismatches:
+        formatted = ", ".join(
+            f"{rel_path}: database has {old_id}, current scan wants {new_id}"
+            for rel_path, old_id, new_id in id_mismatches
+        )
+        raise ValueError(f"Deck ids changed for existing deck files: {formatted}")
+
+    current_ids = {deck.id for deck in current_decks}
+    existing_ids = set(existing_by_rel.values())
+    new_decks = [deck for deck in current_decks if deck.id not in existing_ids]
+
+    for deck in current_decks:
+        if deck.id in existing_ids:
+            conn.execute(
+                """
+                UPDATE decks
+                SET owner = ?, name = ?, source_path = ?
+                WHERE id = ?
+                """,
+                (deck.owner, deck.name, deck.source_path, deck.id),
+            )
+
+    conn.executemany(
+        """
+        INSERT INTO decks (id, owner, name, rel_path, source_path, elo)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        [(deck.id, deck.owner, deck.name, deck.rel_path, deck.source_path, deck.elo) for deck in new_decks],
+    )
+
+    pair_rows = []
+    for left, right in itertools.combinations(sorted(current_ids), 2):
+        deck_a_id, deck_b_id = sorted((left, right))
+        pair_rows.append((deck_a_id, deck_b_id, 0, 0))
+    conn.executemany(
+        """
+        INSERT OR IGNORE INTO matchups (deck_a_id, deck_b_id, wins_a, wins_b)
+        VALUES (?, ?, ?, ?)
+        """,
+        pair_rows,
+    )
+    conn.execute(
+        """
+        INSERT INTO metadata (key, value)
+        VALUES ('deck_count', ?)
+        ON CONFLICT(key) DO UPDATE SET value = excluded.value
+        """,
+        (str(len(current_decks)),),
+    )
+    conn.execute(
+        """
+        INSERT INTO metadata (key, value)
+        VALUES ('last_deck_sync', ?)
+        ON CONFLICT(key) DO UPDATE SET value = excluded.value
+        """,
+        (datetime.now(UTC).isoformat(),),
+    )
+    conn.commit()
+    return {
+        "deck_count": len(current_decks),
+        "new_decks": new_decks,
+        "pair_count": len(pair_rows),
+    }
+
+
 def resolve_deck(conn: sqlite3.Connection, query: str) -> sqlite3.Row:
     decks = fetch_decks(conn)
     raw = query.strip()
@@ -298,6 +415,291 @@ def fetch_matchup(conn: sqlite3.Connection, deck_a: sqlite3.Row, deck_b: sqlite3
         "deck_b": deck_b["name"],
         "wins_a": wins_a,
         "wins_b": wins_b,
+    }
+
+
+def deck_total_matches(conn: sqlite3.Connection) -> dict[str, int]:
+    totals = {str(row["id"]): 0 for row in conn.execute("SELECT id FROM decks").fetchall()}
+    rows = conn.execute(
+        """
+        SELECT deck_a_id, deck_b_id, wins_a, wins_b
+        FROM matchups
+        """
+    ).fetchall()
+    for row in rows:
+        games = int(row["wins_a"]) + int(row["wins_b"])
+        totals[str(row["deck_a_id"])] += games
+        totals[str(row["deck_b_id"])] += games
+    return totals
+
+
+def pair_total(row: sqlite3.Row) -> int:
+    return int(row["wins_a"]) + int(row["wins_b"])
+
+
+def choose_next_pair(conn: sqlite3.Connection, rng: random.Random) -> tuple[sqlite3.Row, sqlite3.Row, int, int, int]:
+    decks = conn.execute(
+        """
+        SELECT id, owner, name, rel_path, source_path, elo
+        FROM decks
+        ORDER BY id
+        """
+    ).fetchall()
+    if len(decks) < 2:
+        raise ValueError("At least two decks are required to run a matchup")
+
+    decks_by_id = {str(deck["id"]): deck for deck in decks}
+    totals = deck_total_matches(conn)
+    fewest_total = min(totals.values())
+    deck1_candidates = [deck for deck in decks if totals[str(deck["id"])] == fewest_total]
+    deck1 = rng.choice(deck1_candidates)
+
+    pair_rows = conn.execute(
+        """
+        SELECT deck_a_id, deck_b_id, wins_a, wins_b
+        FROM matchups
+        WHERE deck_a_id = ? OR deck_b_id = ?
+        """,
+        (deck1["id"], deck1["id"]),
+    ).fetchall()
+    if not pair_rows:
+        raise ValueError(f"Deck {deck1['id']} has no eligible opponents")
+
+    fewest_pair_games = min(pair_total(row) for row in pair_rows)
+    opponent_ids = [
+        str(row["deck_b_id"]) if row["deck_a_id"] == deck1["id"] else str(row["deck_a_id"])
+        for row in pair_rows
+        if pair_total(row) == fewest_pair_games
+    ]
+    fewest_opponent_total = min(totals[opponent_id] for opponent_id in opponent_ids)
+    deck2_candidates = [
+        decks_by_id[opponent_id]
+        for opponent_id in opponent_ids
+        if totals[opponent_id] == fewest_opponent_total
+    ]
+    deck2 = rng.choice(deck2_candidates)
+    return deck1, deck2, fewest_total, fewest_pair_games, fewest_opponent_total
+
+
+def expected_score(rating_a: float, rating_b: float) -> float:
+    return 1.0 / (1.0 + 10.0 ** ((rating_b - rating_a) / 400.0))
+
+
+def apply_single_elo_win(winner_elo: float, loser_elo: float) -> tuple[float, float]:
+    expected_winner = expected_score(winner_elo, loser_elo)
+    delta = ELO_K * (1.0 - expected_winner)
+    return winner_elo + delta, loser_elo - delta
+
+
+def compute_new_elos(elo_a: float, elo_b: float, wins_a: int, wins_b: int) -> tuple[float, float]:
+    current_a = elo_a
+    current_b = elo_b
+    for _ in range(wins_a):
+        current_a, current_b = apply_single_elo_win(current_a, current_b)
+    for _ in range(wins_b):
+        current_b, current_a = apply_single_elo_win(current_b, current_a)
+    return current_a, current_b
+
+
+def owner_key_for(deck: sqlite3.Row) -> str:
+    rel_path = Path(str(deck["rel_path"]))
+    if len(rel_path.parts) > 1:
+        return normalize(rel_path.parts[0])
+    return normalize(str(deck["owner"])) or "unknown"
+
+
+def as_runner_deck(deck: sqlite3.Row) -> dict[str, str]:
+    return {
+        "owner_key": owner_key_for(deck),
+        "owner": str(deck["owner"]),
+        "deck": str(deck["name"]),
+        "path": str(deck["source_path"]),
+    }
+
+
+def extract_wins(payload: dict, deck_a_id: str, deck_b_id: str) -> tuple[int, int]:
+    wins = payload.get("wins", {})
+    if not isinstance(wins, dict):
+        raise ValueError("XMage result payload did not contain a wins object")
+    wins_a = int(wins.get(deck_a_id, 0) or 0)
+    wins_b = int(wins.get(deck_b_id, 0) or 0)
+    if wins_a + wins_b <= 0:
+        raise ValueError(f"XMage result did not record a winner for {deck_a_id} vs {deck_b_id}")
+    return wins_a, wins_b
+
+
+def run_xmage_for_pair(
+    root: Path,
+    db_name: str,
+    deck_a: sqlite3.Row,
+    deck_b: sqlite3.Row,
+    args: argparse.Namespace,
+    iteration: int,
+) -> tuple[dict, Path, Path]:
+    timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    label = (
+        f"db_{safe_name(db_name)}_"
+        f"{safe_name(str(deck_a['name']))}__vs__{safe_name(str(deck_b['name']))}_"
+        f"{timestamp}_{iteration}"
+    )
+    run_dir = db_dir_for(root, db_name) / "runs" / label
+    run_dir.mkdir(parents=True, exist_ok=False)
+
+    runner_deck_a = as_runner_deck(deck_a)
+    runner_deck_b = as_runner_deck(deck_b)
+    staged_a, staged_b = run_matchup.stage_source_decks(run_dir, runner_deck_a, runner_deck_b)
+    export_dir = run_dir / "exported_decks"
+    run_matchup.export_decks(root=root, source_dir=run_dir / "source_decks", export_dir=export_dir, min_size=args.min_size)
+
+    out_json = run_dir / "result.json"
+    log_path = run_dir / "runner.log"
+    xmage_dir = Path(args.xmage_dir)
+    if not xmage_dir.is_absolute():
+        xmage_dir = root / xmage_dir
+    env = run_matchup.build_env(root, xmage_dir, args.java_bin, args.javac_bin)
+    batch_args = [
+        "--host",
+        args.host,
+        "--port",
+        str(args.port),
+        "--username",
+        args.username,
+        "--password",
+        args.password,
+        "--deck-a",
+        str(export_dir / staged_a.name),
+        "--deck-b",
+        str(export_dir / staged_b.name),
+        "--deck-a-name",
+        str(deck_a["id"]),
+        "--deck-b-name",
+        str(deck_b["id"]),
+        "--player-type",
+        args.player_type,
+        "--ai-profile",
+        str(args.ai_profile),
+        "--games",
+        str(args.games),
+        "--wins-needed",
+        str(args.wins_needed),
+        "--timeout-sec",
+        str(args.timeout_sec),
+        "--out-json",
+        str(out_json),
+    ]
+    cmd = run_matchup.shell_script_cmd(root / "tools/run_xmage_ai_batch.sh", batch_args)
+    run_matchup.run_batch(cmd=cmd, root=root, env=env, log_path=log_path, debug=args.debug)
+
+    payload = json.loads(out_json.read_text(encoding="utf-8"))
+    payload.update(
+        {
+            "label": label,
+            "deck_a_id": deck_a["id"],
+            "deck_b_id": deck_b["id"],
+            "deck_a_owner": deck_a["owner"],
+            "deck_b_owner": deck_b["owner"],
+            "deck_a_display": deck_a["name"],
+            "deck_b_display": deck_b["name"],
+            "deck_a_path": deck_a["source_path"],
+            "deck_b_path": deck_b["source_path"],
+        }
+    )
+    out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return payload, out_json, log_path
+
+
+def record_named_match(
+    conn: sqlite3.Connection,
+    deck_a: sqlite3.Row,
+    deck_b: sqlite3.Row,
+    wins_a: int,
+    wins_b: int,
+    payload: dict,
+    result_json: Path,
+    debug_log: Path,
+) -> dict[str, object]:
+    deck_a_id = str(deck_a["id"])
+    deck_b_id = str(deck_b["id"])
+    left_id, right_id = sorted((deck_a_id, deck_b_id))
+    if deck_a_id == left_id:
+        add_left = wins_a
+        add_right = wins_b
+    else:
+        add_left = wins_b
+        add_right = wins_a
+
+    elo_a_before = float(deck_a["elo"])
+    elo_b_before = float(deck_b["elo"])
+    elo_a_after, elo_b_after = compute_new_elos(elo_a_before, elo_b_before, wins_a, wins_b)
+
+    if wins_a > wins_b:
+        winner_id = deck_a_id
+        loser_id = deck_b_id
+    elif wins_b > wins_a:
+        winner_id = deck_b_id
+        loser_id = deck_a_id
+    else:
+        winner_id = ""
+        loser_id = ""
+
+    conn.execute(
+        """
+        UPDATE matchups
+        SET wins_a = wins_a + ?, wins_b = wins_b + ?
+        WHERE deck_a_id = ? AND deck_b_id = ?
+        """,
+        (add_left, add_right, left_id, right_id),
+    )
+    conn.execute("UPDATE decks SET elo = ? WHERE id = ?", (elo_a_after, deck_a_id))
+    conn.execute("UPDATE decks SET elo = ? WHERE id = ?", (elo_b_after, deck_b_id))
+    conn.execute(
+        """
+        INSERT INTO matchup_runs (
+            created_at,
+            label,
+            deck_a_id,
+            deck_b_id,
+            wins_a,
+            wins_b,
+            winner_id,
+            loser_id,
+            elo_a_before,
+            elo_b_before,
+            elo_a_after,
+            elo_b_after,
+            games_requested,
+            wins_needed,
+            result_json,
+            debug_log
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            str(payload.get("generated_at") or datetime.now(UTC).isoformat()),
+            str(payload.get("label") or result_json.parent.name),
+            deck_a_id,
+            deck_b_id,
+            wins_a,
+            wins_b,
+            winner_id,
+            loser_id,
+            elo_a_before,
+            elo_b_before,
+            elo_a_after,
+            elo_b_after,
+            int(payload.get("games_requested", wins_a + wins_b) or 0),
+            int(payload.get("wins_needed", 1) or 1),
+            str(result_json),
+            str(debug_log),
+        ),
+    )
+    conn.commit()
+    return {
+        "winner_id": winner_id,
+        "loser_id": loser_id,
+        "elo_a_before": elo_a_before,
+        "elo_b_before": elo_b_before,
+        "elo_a_after": elo_a_after,
+        "elo_b_after": elo_b_after,
     }
 
 
@@ -435,6 +837,75 @@ def cmd_mk(args: argparse.Namespace) -> None:
     print(f"Initial Elo: {INITIAL_ELO:.1f}")
 
 
+def print_match_update(message: str) -> None:
+    print(message, flush=True)
+
+
+def cmd_run_next(args: argparse.Namespace) -> None:
+    if args.iterations < 1:
+        raise ValueError("N must be at least 1")
+
+    root = repo_root()
+    db_path = db_path_for(root, args.name)
+    rng = random.Random(args.seed) if args.seed is not None else random.Random()
+
+    with connect_existing(db_path) as conn:
+        sync_info = sync_current_decklists(conn, root)
+        new_decks = sync_info["new_decks"]
+        assert isinstance(new_decks, list)
+        print_match_update(f"Database: {db_path}")
+        print_match_update(f"Decks available: {sync_info['deck_count']}")
+        if new_decks:
+            names = ", ".join(f"{deck.id} ({deck.rel_path})" for deck in new_decks)
+            print_match_update(f"Added new decks at Elo {INITIAL_ELO:.1f}: {names}")
+        else:
+            print_match_update("No new decks to add.")
+
+        for iteration in range(1, args.iterations + 1):
+            deck_a, deck_b, deck_a_total, pair_total_before, deck_b_total = choose_next_pair(conn, rng)
+            print_match_update("")
+            print_match_update(
+                f"[{iteration}/{args.iterations}] Selected "
+                f"{deck_a['id']} ({deck_a_total} total games) vs "
+                f"{deck_b['id']} ({deck_b_total} total games); "
+                f"pair has {pair_total_before} games."
+            )
+
+            if args.dry_run:
+                print_match_update("Dry run: not launching XMage and not updating the database.")
+                continue
+
+            payload, result_json, debug_log = run_xmage_for_pair(
+                root=root,
+                db_name=args.name,
+                deck_a=deck_a,
+                deck_b=deck_b,
+                args=args,
+                iteration=iteration,
+            )
+            wins_a, wins_b = extract_wins(payload, str(deck_a["id"]), str(deck_b["id"]))
+            summary = record_named_match(
+                conn=conn,
+                deck_a=deck_a,
+                deck_b=deck_b,
+                wins_a=wins_a,
+                wins_b=wins_b,
+                payload=payload,
+                result_json=result_json,
+                debug_log=debug_log,
+            )
+            winner_id = summary["winner_id"] or "tie"
+            print_match_update(
+                f"Result: {deck_a['id']} {wins_a}, {deck_b['id']} {wins_b}; winner: {winner_id}"
+            )
+            print_match_update(
+                f"Elo: {deck_a['id']} {summary['elo_a_before']:.1f} -> {summary['elo_a_after']:.1f}; "
+                f"{deck_b['id']} {summary['elo_b_before']:.1f} -> {summary['elo_b_after']:.1f}"
+            )
+            print_match_update(f"Result JSON: {result_json}")
+            print_match_update(f"Debug log: {debug_log}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Create and inspect deck matchup databases.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -460,6 +931,27 @@ def build_parser() -> argparse.ArgumentParser:
     inspect_parser.add_argument("--json", action="store_true", help="Print machine-readable JSON.")
     inspect_parser.set_defaults(func=inspect_database)
 
+    run_parser = subparsers.add_parser("run-next", help="Run the next scheduled XMage matchups for a named database.")
+    run_parser.add_argument("name")
+    run_parser.add_argument("iterations", type=int, metavar="N")
+    run_parser.add_argument("-debug", "--debug", action="store_true", help="Stream live XMage batch output")
+    run_parser.add_argument("--xmage-dir", default="xmage")
+    run_parser.add_argument("--games", type=int, default=1)
+    run_parser.add_argument("--wins-needed", type=int, default=1)
+    run_parser.add_argument("--timeout-sec", type=int, default=300)
+    run_parser.add_argument("--min-size", type=int, default=60)
+    run_parser.add_argument("--host", default="127.0.0.1")
+    run_parser.add_argument("--port", type=int, default=17171)
+    run_parser.add_argument("--username", default="botmaster")
+    run_parser.add_argument("--password", default="password123")
+    run_parser.add_argument("--ai-profile", type=int, default=1)
+    run_parser.add_argument("--player-type", default="mad")
+    run_parser.add_argument("--java-bin", default="")
+    run_parser.add_argument("--javac-bin", default="")
+    run_parser.add_argument("--seed", type=int, default=None, help="Seed the matchup scheduler RNG.")
+    run_parser.add_argument("--dry-run", action="store_true", help="Select matchups without launching XMage or updating results.")
+    run_parser.set_defaults(func=cmd_run_next)
+
     return parser
 
 
@@ -468,7 +960,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         args.func(args)
-    except (FileExistsError, FileNotFoundError, ValueError, sqlite3.Error) as exc:
+    except (FileExistsError, FileNotFoundError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0
