@@ -159,7 +159,7 @@ Run the next scheduled real XMage matchups:
 ./db_run_next sandbox 5
 ```
 
-Before each run, the script syncs in new deck files at Elo `1000.0` and stops with an error if a deck already in the database has disappeared from `data/decklists`. Matchups are chosen to balance total games per deck first, then games for that specific pair. Each completed match updates the pair win totals and both Elo ratings, then appends one compact result record to `data/dbs/sandbox/results.jsonl`. `db_run_next` reads deck files directly from `data/decklists` and does not create per-match files under `runs/`.
+Before each run, the script syncs in new deck files at Elo `1000.0` and stops with an error if a deck already in the database has disappeared from `data/decklists`. Matchups are chosen to balance total games per deck first, then games for that specific pair. Each completed match updates the pair win totals and both Elo ratings, then appends one compact result record to `data/dbs/sandbox/results.jsonl`. Failed matchups append an `error` record to the same file and the script continues with the next iteration. `db_run_next` reads deck files directly from `data/decklists` and does not create per-match files under `runs/`.
 
 ## XMage Deck Verification
 

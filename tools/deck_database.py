@@ -594,9 +594,6 @@ def run_xmage_for_pair(
     if args.debug:
         print(output, end="")
     if completed.returncode != 0:
-        tail = "\n".join(output.splitlines()[-20:])
-        if tail:
-            print(tail, file=sys.stderr)
         raise subprocess.CalledProcessError(completed.returncode, cmd, output=output)
 
     marker = "JSON_RESULT: "
@@ -691,7 +688,7 @@ def record_named_match(
         """,
         (
             str(payload.get("generated_at") or datetime.now(UTC).isoformat()),
-            str(payload.get("label") or result_json.parent.name),
+            str(payload.get("label") or ""),
             deck_a_id,
             deck_b_id,
             wins_a,
@@ -729,6 +726,7 @@ def append_result_log(
 ) -> None:
     results_path.parent.mkdir(parents=True, exist_ok=True)
     row = {
+        "status": "ok",
         "recorded_at": datetime.now(UTC).isoformat(),
         "label": payload.get("label", ""),
         "deck_a_id": payload.get("deck_a_id", ""),
@@ -746,6 +744,38 @@ def append_result_log(
         "generated_at": payload.get("generated_at", ""),
         "games_requested": payload.get("games_requested", 0),
         "details": payload.get("details", []),
+    }
+    with results_path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, separators=(",", ":")) + "\n")
+
+
+def append_error_log(
+    results_path: Path,
+    deck_a: sqlite3.Row,
+    deck_b: sqlite3.Row,
+    iteration: int,
+    elapsed_sec: float,
+    exc: Exception,
+) -> None:
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    output = getattr(exc, "output", "") or ""
+    tail = "\n".join(str(output).splitlines()[-20:])
+    if isinstance(exc, subprocess.CalledProcessError):
+        error_text = f"runner exited with code {exc.returncode}"
+    else:
+        error_text = str(exc)
+    row = {
+        "status": "error",
+        "recorded_at": datetime.now(UTC).isoformat(),
+        "iteration": iteration,
+        "deck_a_id": deck_a["id"],
+        "deck_b_id": deck_b["id"],
+        "deck_a": deck_a["name"],
+        "deck_b": deck_b["name"],
+        "elapsed_sec": round(elapsed_sec, 3),
+        "error_type": exc.__class__.__name__,
+        "error": error_text,
+        "output_tail": tail,
     }
     with results_path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(row, separators=(",", ":")) + "\n")
@@ -925,42 +955,60 @@ def cmd_run_next(args: argparse.Namespace) -> None:
                 print_match_update("Dry run: not launching XMage and not updating the database.")
                 continue
 
-            payload, elapsed_sec, _runner_output = run_xmage_for_pair(
-                root=root,
-                db_name=args.name,
-                deck_a=deck_a,
-                deck_b=deck_b,
-                args=args,
-                iteration=iteration,
-            )
-            wins_a, wins_b = extract_wins(payload, str(deck_a["id"]), str(deck_b["id"]))
-            summary = record_named_match(
-                conn=conn,
-                deck_a=deck_a,
-                deck_b=deck_b,
-                wins_a=wins_a,
-                wins_b=wins_b,
-                payload=payload,
-                result_ref=str(results_path),
-                debug_ref=str(results_path),
-            )
-            append_result_log(
-                results_path=results_path,
-                payload=payload,
-                wins_a=wins_a,
-                wins_b=wins_b,
-                summary=summary,
-                elapsed_sec=elapsed_sec,
-            )
-            winner_id = summary["winner_id"] or "tie"
-            print_match_update(
-                f"Result: {deck_a['id']} {wins_a}, {deck_b['id']} {wins_b}; "
-                f"winner: {winner_id}; elapsed: {elapsed_sec:.1f}s"
-            )
-            print_match_update(
-                f"Elo: {deck_a['id']} {summary['elo_a_before']:.1f} -> {summary['elo_a_after']:.1f}; "
-                f"{deck_b['id']} {summary['elo_b_before']:.1f} -> {summary['elo_b_after']:.1f}"
-            )
+            iteration_start = time.perf_counter()
+            try:
+                payload, elapsed_sec, _runner_output = run_xmage_for_pair(
+                    root=root,
+                    db_name=args.name,
+                    deck_a=deck_a,
+                    deck_b=deck_b,
+                    args=args,
+                    iteration=iteration,
+                )
+                wins_a, wins_b = extract_wins(payload, str(deck_a["id"]), str(deck_b["id"]))
+                summary = record_named_match(
+                    conn=conn,
+                    deck_a=deck_a,
+                    deck_b=deck_b,
+                    wins_a=wins_a,
+                    wins_b=wins_b,
+                    payload=payload,
+                    result_ref=str(results_path),
+                    debug_ref=str(results_path),
+                )
+                append_result_log(
+                    results_path=results_path,
+                    payload=payload,
+                    wins_a=wins_a,
+                    wins_b=wins_b,
+                    summary=summary,
+                    elapsed_sec=elapsed_sec,
+                )
+                winner_id = summary["winner_id"] or "tie"
+                print_match_update(
+                    f"Result: {deck_a['id']} {wins_a}, {deck_b['id']} {wins_b}; "
+                    f"winner: {winner_id}; elapsed: {elapsed_sec:.1f}s"
+                )
+                print_match_update(
+                    f"Elo: {deck_a['id']} {summary['elo_a_before']:.1f} -> {summary['elo_a_after']:.1f}; "
+                    f"{deck_b['id']} {summary['elo_b_before']:.1f} -> {summary['elo_b_after']:.1f}"
+                )
+            except Exception as exc:
+                elapsed_sec = time.perf_counter() - iteration_start
+                if conn.in_transaction:
+                    conn.rollback()
+                append_error_log(
+                    results_path=results_path,
+                    deck_a=deck_a,
+                    deck_b=deck_b,
+                    iteration=iteration,
+                    elapsed_sec=elapsed_sec,
+                    exc=exc,
+                )
+                print_match_update(
+                    f"Error: {deck_a['id']} vs {deck_b['id']} failed after {elapsed_sec:.1f}s; "
+                    f"continuing. See {results_path}"
+                )
 
 
 def build_parser() -> argparse.ArgumentParser:
