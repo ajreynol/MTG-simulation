@@ -13,8 +13,7 @@
 4 Disintegrate
 4 Fireball
 4 Kaervek's Torch
-2 Lava Burst
-2 Rolling Thunder
+4 Rolling Thunder
 9 Mountain
 4 Forest
 1 Mountain Valley
