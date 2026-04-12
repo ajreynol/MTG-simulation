@@ -10,12 +10,12 @@
 1 Priest of the Wakening Sun
 4 Veteran Armorer
 3 Wall of Roots
-4 Looming Altasaur
+4 Looming Altisaur
 1 Steadfast Armasaur
 1 Bellowing Aegisaur
 1 Imperial Lancer
 2 Penumbra Spider
-3 Kinjallis Caller
+3 Kinjalli's Caller
 4 Atzocan Archer
 1 Territorial Hammerskull
 2 Selesnya Sagittars
@@ -23,5 +23,5 @@
 5 Forest
 2 Tranquil Garden
 4 Selesnya Sanctuary
-3 Artic Flats
+3 Arctic Flats
 1 Elfhame Palace

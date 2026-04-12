@@ -10,7 +10,7 @@
 3 Llanowar Elves
 4 Brushstrider
 1 Regrowth
-3 Nevinyrrals Disk
+3 Nevinyrral's Disk
 4 Constant Mists
 2 Spore Flower
 2 Needle Storm

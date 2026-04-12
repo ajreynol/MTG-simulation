@@ -9,7 +9,7 @@
 2 Ashes to Ashes
 2 Reckless Spite
 2 Deviant Glee
-2 Ragamuffin
+2 Ragamuffyn
 2 Pestilence
 1 Zombie Master
 2 Unholy Strength
@@ -17,5 +17,5 @@
 4 Warpath Ghoul
 1 Phyrexian Ghoul
 3 Slitherhead
-4 Shepard of Rot
-2 Gutles Ghoul
+4 Shepherd of Rot
+2 Gutless Ghoul

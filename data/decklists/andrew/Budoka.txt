@@ -11,11 +11,11 @@
 4 Putrefy
 4 Pincher Beetles
 4 Humble Budoka
-4 Jolraels Centaur
+4 Jolrael's Centaur
 4 Sacred Wolf
 2 Rubbleback Rhino
 5 Swamp
 5 Forest
-4 Jungle Hallow
+4 Jungle Hollow
 4 Golgari Rot Farm
 2 Vivid Marsh

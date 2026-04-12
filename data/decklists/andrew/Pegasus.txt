@@ -1,14 +1,14 @@
 # Owner: Andrew
 # Source workbook: Andrew magic-decks.xlsx
 # Deck name: Pegasus
-# Note: Remove Glorius Anthem, Add Leonin Skyhunter
+# Note: Remove Glorious Anthem, Add Leonin Skyhunter
 
 4 Pacifism
 4 Leonin Skyhunter
 4 Crusade
-4 Glorius Anthem
+4 Glorious Anthem
 2 Fortify
-4 Daring Skyjey
+4 Daring Skyjek
 2 Courier Hawk
 4 Stormfront Pegasus
 4 Mistral Charger

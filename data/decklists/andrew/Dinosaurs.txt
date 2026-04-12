@@ -3,7 +3,7 @@
 # Deck name: Dinosaurs
 
 3 Savage Twister
-1 Gishath Suns Avatar
+1 Gishath, Sun's Avatar
 4 Pit Fight
 3 Thrash of Raptors
 2 Charging Monstrosaur
@@ -13,15 +13,15 @@
 3 Sun-Crowned Hunters
 2 Otepec Huntmaster
 1 Raptor Hatchling
-1 Burning Sunds Avatar
+1 Burning Sun's Avatar
 4 Ravenous Daggertooth
 2 Ranging Raptors
 2 Savage Stomp
 1 Drover of the Mighty
 1 Thundering Spineback
-1 Orazca Fillback
-1 Ghalta Primal Hunger
-1 Deathgore Scavenger
+1 Orazca Frillback
+1 Ghalta, Primal Hunger
+1 Deathgorge Scavenger
 3 Forest
 5 Mountain
 4 Gruul Turf

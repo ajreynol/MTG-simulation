@@ -12,12 +12,12 @@
 1 Grove of the Guardian
 3 Selesnya Guildgate
 4 Selesnya Evangel
-1 Darien King of Kjeldor
+1 Darien, King of Kjeldor
 2 Sundering Growth
 4 Fists of Ironwood
 2 Ivy Lane Denizen
-4 Druids Deliverance
+4 Druid's Deliverance
 4 Scatter the Seeds
-2 Elvish Visonary
+2 Elvish Visionary
 8 Forest
 7 Plains

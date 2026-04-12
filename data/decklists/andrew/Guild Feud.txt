@@ -5,7 +5,7 @@
 6 Mountain
 8 Forest
 4 Gruul Turf
-2 Skarrg the Rage Pits
+2 Skarrg, the Rage Pits
 4 Savage Twister
 4 Kird Ape
 3 Bloodfray Giant
@@ -21,5 +21,5 @@
 2 Spined Wurm
 1 Sylvan Library
 1 Skyshroud Elf
-1 Quiron Elves
-2 Nessian Wild Ranger
+1 Quirion Elves
+2 Nessian Wilds Ravager

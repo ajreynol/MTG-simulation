@@ -3,7 +3,7 @@
 # Deck name: Rakdos
 # Note: Remove Swamp, Remove Sparkmage Apprentice
 
-2 Morning Thrull
+2 Mourning Thrull
 1 Desecration Demon
 2 Rakdos Keyrune
 4 Ashes to Ashes
@@ -11,11 +11,11 @@
 2 Rakdos Ragemutt
 4 Rakdos Shred-Freak
 4 Madcap Skills
-4 Daggerdrone Imp
+4 Daggerdrome Imp
 4 Dark Banishing
 1 Terminate
 3 Rakdos Guildgate
-4 Bloodlust
+4 Blood Lust
 2 Hellhole Flailer
 11 Swamp
 9 Mountain

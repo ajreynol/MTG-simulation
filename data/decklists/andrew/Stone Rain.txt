@@ -15,9 +15,9 @@
 1 Flowstone Flood
 1 Seismic Spike
 1 Regathan Firecat
-3 Guttershipe
+3 Guttersnipe
 4 Wrecking Ball
-3 Rekdos Shread-Freak
+3 Rakdos Shred-Freak
 1 Fumarole
 3 Dark Banishing
 3 Choking Sands

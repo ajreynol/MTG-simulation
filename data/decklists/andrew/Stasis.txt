@@ -5,9 +5,9 @@
 
 21 Island
 2 Yotian Soldier
-4 Zephir Falcon
+4 Zephyr Falcon
 4 Bay Falcon
-3 Sirens Call
+3 Siren's Call
 2 Dissipate
 2 Boomerang
 4 Bonesplitter

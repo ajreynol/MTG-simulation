@@ -3,14 +3,14 @@
 # Deck name: Gravepact
 
 4 Black Knight
-1 Hells Caretaker
+1 Hell's Caretaker
 4 Nether Shadow
 2 Fog of Gnats
-2 Will-o-th-Wisp
+2 Will-o'-the-Wisp
 1 Phyrexian Vault
 19 Swamp
-1 Minions Murmurs
-2 Altars Reap
+1 Minions' Murmurs
+2 Altar's Reap
 1 Demonic Tutor
 1 Diabolic Tutor
 3 Bloodthrone Vampire

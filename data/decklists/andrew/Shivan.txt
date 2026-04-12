@@ -15,7 +15,7 @@
 2 Furnace Whelp
 4 Blood Lust
 2 Furnace Spirit
-1 Furnace of Wrath
+1 Furnace of Rath
 2 Earthquake
 2 Pyroclasm
 24 Mountain

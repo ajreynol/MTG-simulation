@@ -23,7 +23,7 @@
 3 Plains
 4 Ruins of Trokair
 1 Svyelunite Temple
-2 Adakar Wastes
+2 Adarkar Wastes
 2 Boreal Shelf
 2 New Benalia
 3 Lonely Sandbar

@@ -2,7 +2,7 @@
 # Source workbook: Andrew magic-decks.xlsx
 # Deck name: Stromgald
 
-4 Krenkos Command
+4 Krenko's Command
 4 Dragon Fodder
 4 Goblin Grenade
 1 Mogg Maniac

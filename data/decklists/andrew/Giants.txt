@@ -12,6 +12,6 @@
 1 Lowland Giant
 4 Stinkdrinker Daredevil
 4 Pyroclasm
-4 Giants Ire
+4 Giant's Ire
 4 Bloodfray Giant
 22 Mountain

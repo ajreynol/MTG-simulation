@@ -12,7 +12,7 @@
 3 Llanowar Elves
 4 Disintegrate
 4 Fireball
-4 Kaerveks Torch
+4 Kaervek's Torch
 2 Lava Burst
 2 Rolling Thunder
 9 Mountain
@@ -21,5 +21,5 @@
 1 Karplusan Forest
 2 Mogg Hollows
 1 Dwarven Ruins
-1 Hallow Trees
+1 Hollow Trees
 2 Havenwood Battleground

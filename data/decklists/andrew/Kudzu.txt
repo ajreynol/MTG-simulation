@@ -4,22 +4,22 @@
 
 8 Forest
 7 Swamp
-2 Golgari Keyrun
+2 Golgari Keyrune
 3 Overgrown Tomb
 2 Golgari Guildgate
 3 Drudge Beetle
 4 Vinelasher Kudzu
 2 Gatecreeper Vine
 1 Rampant Growth
-1 Deaths Presence
+1 Death's Presence
 4 Grisly Salvage
 1 Dark Heart of the Wood
-2 Dereg Mangler
+2 Dreg Mangler
 3 Corpsejack Menace
 4 Slitherhead
 2 Trestle Troll
 3 Putrefy
-2 Jarads Orders
+2 Jarad's Orders
 1 Golgari Charm
 2 Lotleth Troll
 1 Korozda Guildmage

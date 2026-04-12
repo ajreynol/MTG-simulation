@@ -8,7 +8,7 @@
 4 Winged Sliver
 1 Harmonic Sliver
 1 Opaline Sliver
-1 Vanquishers Banner
+1 Vanquisher's Banner
 1 Spinneret Sliver
 1 Fungus Sliver
 2 Congregation at Dawn
@@ -19,7 +19,7 @@
 2 Crystalline Sliver
 2 Talon Sliver
 2 Watcher Sliver
-3 Pultice Sliver
+3 Poultice Sliver
 4 Gemhide Sliver
 1 Victual Sliver
 2 Simic Growth Chamber

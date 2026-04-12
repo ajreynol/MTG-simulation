@@ -13,7 +13,7 @@
 2 Soltari Priest
 4 Soltari Trooper
 3 Disenchant
-1 Nomad Mythamaker
+1 Nomad Mythmaker
 3 Spirit en-Kor
 1 Voice of All
 1 Argentum Armor

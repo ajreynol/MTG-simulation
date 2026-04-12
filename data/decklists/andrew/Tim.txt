@@ -3,7 +3,7 @@
 # Deck name: Tim
 
 1 Sapphire Medallion
-4 Thornwood Faeries
+4 Thornwind Faeries
 4 Counterspell
 4 Zuran Spellcaster
 2 Mawcor
@@ -13,7 +13,7 @@
 2 Control Magic
 4 Prodigal Sorcerer
 3 Fog Bank
-2 Magewrights Stone
+2 Magewright's Stone
 4 Rootwater Hunter
 1 Stinging Barrier
 22 Island

@@ -160,3 +160,14 @@ Run the next scheduled real XMage matchups:
 ```
 
 Before each run, the script syncs in new deck files at Elo `1000.0` and stops with an error if a deck already in the database has disappeared from `data/decklists`. Matchups are chosen to balance total games per deck first, then games for that specific pair. Each completed match updates the pair win totals, both Elo ratings, and stores paths to the result JSON and debug log under `data/dbs/sandbox/runs/`.
+
+## XMage Deck Verification
+
+Check one deck file or a whole deck directory against the local XMage card database:
+
+```bash
+./verify_xmage data/decklists
+./verify_xmage "data/decklists/andrew/Dark Ritual.txt"
+```
+
+The verifier uses `xmage/mage-server/db/cards.h2` through XMage's H2 driver, applies the same basic deck-line normalization used by the export path, and reports any card names XMage cannot resolve.

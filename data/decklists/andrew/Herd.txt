@@ -5,7 +5,7 @@
 2 Soul Warden
 4 Rootborn Defenses
 1 Growing Rites of Itlimoc
-4 Avacyns Pilgrim
+4 Avacyn's Pilgrim
 1 Aura Shards
 4 Raise the Alarm
 4 Ashcoat Bear
@@ -21,4 +21,4 @@
 2 Selesnya Sanctuary
 8 Plains
 4 Forest
-1 Vitu-Ghazi the City-Tree
+1 Vitu-Ghazi, the City-Tree

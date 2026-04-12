@@ -3,7 +3,7 @@
 # Deck name: Peacekeeper
 
 1 Clone
-1 Vesuvian Doppelganger
+1 Vesuvan Doppelganger
 2 Serra Angel
 1 Braingeyser
 4 Quirion Elves
@@ -17,10 +17,10 @@
 2 Phelddagrif
 4 Storm Spirit
 2 Deflection
-1 To Arms
+1 To Arms!
 2 Control Magic
-1 Prismatic Boom
-4 Natures Chosen
+1 Prismatic Boon
+4 Nature's Chosen
 1 Thalakos Lowlands
 1 Vec Townships
 9 Forest
