@@ -43,6 +43,7 @@ public class XMageAIBatchRunner {
     private static final Pattern QTY_PREFIX = Pattern.compile("^\\s*(\\d+)\\s*x?\\s+(.+?)\\s*$");
     private static final Pattern QTY_SUFFIX = Pattern.compile("^\\s*(.+?)\\s+x(\\d+)\\s*$", Pattern.CASE_INSENSITIVE);
     private static final Pattern PRINTING_SUFFIX = Pattern.compile("^\\s*(.+?)\\s+\\([A-Za-z0-9]+\\)\\s+[A-Za-z0-9]+\\s*$");
+    private static final Pattern TRAILING_MARKER = Pattern.compile("\\s+\\*[A-Za-z]+\\*\\s*$");
     private static final Pattern RESULT_ENTRY = Pattern.compile("\\s*([^,\\[]+)\\s*\\[(\\d+)-(\\d+)\\]");
     private static final Map<String, String> CARD_ALIASES = new HashMap<>();
 
@@ -332,11 +333,12 @@ public class XMageAIBatchRunner {
     }
 
     private static String normalizeCardName(String raw) {
-        Matcher suffix = PRINTING_SUFFIX.matcher(raw.trim());
+        String cleaned = TRAILING_MARKER.matcher(raw.trim()).replaceFirst("").trim();
+        Matcher suffix = PRINTING_SUFFIX.matcher(cleaned);
         if (suffix.matches()) {
             return suffix.group(1).trim();
         }
-        return raw.trim();
+        return cleaned;
     }
 
     private static DeckCardLists importDeck(String path, String expectedName) throws IOException {
