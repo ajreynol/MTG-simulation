@@ -8,6 +8,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -535,24 +536,14 @@ def run_xmage_for_pair(
     deck_b: sqlite3.Row,
     args: argparse.Namespace,
     iteration: int,
-) -> tuple[dict, Path, Path]:
+) -> tuple[dict, float, str]:
     timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     label = (
         f"db_{safe_name(db_name)}_"
         f"{safe_name(str(deck_a['name']))}__vs__{safe_name(str(deck_b['name']))}_"
         f"{timestamp}_{iteration}"
     )
-    run_dir = db_dir_for(root, db_name) / "runs" / label
-    run_dir.mkdir(parents=True, exist_ok=False)
 
-    runner_deck_a = as_runner_deck(deck_a)
-    runner_deck_b = as_runner_deck(deck_b)
-    staged_a, staged_b = run_matchup.stage_source_decks(run_dir, runner_deck_a, runner_deck_b)
-    export_dir = run_dir / "exported_decks"
-    run_matchup.export_decks(root=root, source_dir=run_dir / "source_decks", export_dir=export_dir, min_size=args.min_size)
-
-    out_json = run_dir / "result.json"
-    log_path = run_dir / "runner.log"
     xmage_dir = Path(args.xmage_dir)
     if not xmage_dir.is_absolute():
         xmage_dir = root / xmage_dir
@@ -567,9 +558,9 @@ def run_xmage_for_pair(
         "--password",
         args.password,
         "--deck-a",
-        str(export_dir / staged_a.name),
+        str(deck_a["source_path"]),
         "--deck-b",
-        str(export_dir / staged_b.name),
+        str(deck_b["source_path"]),
         "--deck-a-name",
         str(deck_a["id"]),
         "--deck-b-name",
@@ -585,12 +576,38 @@ def run_xmage_for_pair(
         "--timeout-sec",
         str(args.timeout_sec),
         "--out-json",
-        str(out_json),
+        "-",
     ]
     cmd = run_matchup.shell_script_cmd(root / "tools/run_xmage_ai_batch.sh", batch_args)
-    run_matchup.run_batch(cmd=cmd, root=root, env=env, log_path=log_path, debug=args.debug)
+    started_at = time.perf_counter()
+    completed = subprocess.run(
+        cmd,
+        cwd=str(root),
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        check=False,
+    )
+    elapsed_sec = time.perf_counter() - started_at
+    output = completed.stdout or ""
+    if args.debug:
+        print(output, end="")
+    if completed.returncode != 0:
+        tail = "\n".join(output.splitlines()[-20:])
+        if tail:
+            print(tail, file=sys.stderr)
+        raise subprocess.CalledProcessError(completed.returncode, cmd, output=output)
 
-    payload = json.loads(out_json.read_text(encoding="utf-8"))
+    marker = "JSON_RESULT: "
+    result_line = ""
+    for line in output.splitlines():
+        if line.startswith(marker):
+            result_line = line[len(marker) :].strip()
+    if not result_line:
+        raise ValueError("XMage runner did not print a JSON_RESULT line")
+
+    payload = json.loads(result_line)
     payload.update(
         {
             "label": label,
@@ -604,8 +621,7 @@ def run_xmage_for_pair(
             "deck_b_path": deck_b["source_path"],
         }
     )
-    out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    return payload, out_json, log_path
+    return payload, elapsed_sec, output
 
 
 def record_named_match(
@@ -615,8 +631,8 @@ def record_named_match(
     wins_a: int,
     wins_b: int,
     payload: dict,
-    result_json: Path,
-    debug_log: Path,
+    result_ref: str,
+    debug_ref: str,
 ) -> dict[str, object]:
     deck_a_id = str(deck_a["id"])
     deck_b_id = str(deck_b["id"])
@@ -688,8 +704,8 @@ def record_named_match(
             elo_b_after,
             int(payload.get("games_requested", wins_a + wins_b) or 0),
             int(payload.get("wins_needed", 1) or 1),
-            str(result_json),
-            str(debug_log),
+            result_ref,
+            debug_ref,
         ),
     )
     conn.commit()
@@ -701,6 +717,38 @@ def record_named_match(
         "elo_a_after": elo_a_after,
         "elo_b_after": elo_b_after,
     }
+
+
+def append_result_log(
+    results_path: Path,
+    payload: dict,
+    wins_a: int,
+    wins_b: int,
+    summary: dict[str, object],
+    elapsed_sec: float,
+) -> None:
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    row = {
+        "recorded_at": datetime.now(UTC).isoformat(),
+        "label": payload.get("label", ""),
+        "deck_a_id": payload.get("deck_a_id", ""),
+        "deck_b_id": payload.get("deck_b_id", ""),
+        "deck_a": payload.get("deck_a_display", ""),
+        "deck_b": payload.get("deck_b_display", ""),
+        "wins_a": wins_a,
+        "wins_b": wins_b,
+        "winner_id": summary.get("winner_id", ""),
+        "elo_a_before": summary.get("elo_a_before", 0.0),
+        "elo_b_before": summary.get("elo_b_before", 0.0),
+        "elo_a_after": summary.get("elo_a_after", 0.0),
+        "elo_b_after": summary.get("elo_b_after", 0.0),
+        "elapsed_sec": round(elapsed_sec, 3),
+        "generated_at": payload.get("generated_at", ""),
+        "games_requested": payload.get("games_requested", 0),
+        "details": payload.get("details", []),
+    }
+    with results_path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, separators=(",", ":")) + "\n")
 
 
 def table(headers: list[str], rows: list[list[object]]) -> str:
@@ -847,6 +895,7 @@ def cmd_run_next(args: argparse.Namespace) -> None:
 
     root = repo_root()
     db_path = db_path_for(root, args.name)
+    results_path = db_dir_for(root, args.name) / "results.jsonl"
     rng = random.Random(args.seed) if args.seed is not None else random.Random()
 
     with connect_existing(db_path) as conn:
@@ -854,6 +903,7 @@ def cmd_run_next(args: argparse.Namespace) -> None:
         new_decks = sync_info["new_decks"]
         assert isinstance(new_decks, list)
         print_match_update(f"Database: {db_path}")
+        print_match_update(f"Results log: {results_path}")
         print_match_update(f"Decks available: {sync_info['deck_count']}")
         if new_decks:
             names = ", ".join(f"{deck.id} ({deck.rel_path})" for deck in new_decks)
@@ -875,7 +925,7 @@ def cmd_run_next(args: argparse.Namespace) -> None:
                 print_match_update("Dry run: not launching XMage and not updating the database.")
                 continue
 
-            payload, result_json, debug_log = run_xmage_for_pair(
+            payload, elapsed_sec, _runner_output = run_xmage_for_pair(
                 root=root,
                 db_name=args.name,
                 deck_a=deck_a,
@@ -891,19 +941,26 @@ def cmd_run_next(args: argparse.Namespace) -> None:
                 wins_a=wins_a,
                 wins_b=wins_b,
                 payload=payload,
-                result_json=result_json,
-                debug_log=debug_log,
+                result_ref=str(results_path),
+                debug_ref=str(results_path),
+            )
+            append_result_log(
+                results_path=results_path,
+                payload=payload,
+                wins_a=wins_a,
+                wins_b=wins_b,
+                summary=summary,
+                elapsed_sec=elapsed_sec,
             )
             winner_id = summary["winner_id"] or "tie"
             print_match_update(
-                f"Result: {deck_a['id']} {wins_a}, {deck_b['id']} {wins_b}; winner: {winner_id}"
+                f"Result: {deck_a['id']} {wins_a}, {deck_b['id']} {wins_b}; "
+                f"winner: {winner_id}; elapsed: {elapsed_sec:.1f}s"
             )
             print_match_update(
                 f"Elo: {deck_a['id']} {summary['elo_a_before']:.1f} -> {summary['elo_a_after']:.1f}; "
                 f"{deck_b['id']} {summary['elo_b_before']:.1f} -> {summary['elo_b_after']:.1f}"
             )
-            print_match_update(f"Result JSON: {result_json}")
-            print_match_update(f"Debug log: {debug_log}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -939,7 +996,6 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--games", type=int, default=1)
     run_parser.add_argument("--wins-needed", type=int, default=1)
     run_parser.add_argument("--timeout-sec", type=int, default=300)
-    run_parser.add_argument("--min-size", type=int, default=60)
     run_parser.add_argument("--host", default="127.0.0.1")
     run_parser.add_argument("--port", type=int, default=17171)
     run_parser.add_argument("--username", default="botmaster")

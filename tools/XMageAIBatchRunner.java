@@ -449,6 +449,35 @@ public class XMageAIBatchRunner {
         return input.replace("\\", "\\\\").replace("\"", "\\\"");
     }
 
+    private static String compactJsonString(String prettyJson) {
+        StringBuilder out = new StringBuilder();
+        boolean inString = false;
+        boolean escaped = false;
+        for (int i = 0; i < prettyJson.length(); i++) {
+            char ch = prettyJson.charAt(i);
+            if (escaped) {
+                out.append(ch);
+                escaped = false;
+                continue;
+            }
+            if (ch == '\\') {
+                out.append(ch);
+                escaped = true;
+                continue;
+            }
+            if (ch == '"') {
+                out.append(ch);
+                inString = !inString;
+                continue;
+            }
+            if (!inString && Character.isWhitespace(ch)) {
+                continue;
+            }
+            out.append(ch);
+        }
+        return out.toString();
+    }
+
     private static String seatSummary(TableView table) {
         if (table == null || table.getSeats() == null || table.getSeats().isEmpty()) {
             return "<no seats>";
@@ -642,15 +671,19 @@ public class XMageAIBatchRunner {
             }
             sb.append("  ]\n");
             sb.append("}\n");
-            Path out = Paths.get(cfg.outputJson);
-            if (out.getParent() != null && !Files.isDirectory(out.getParent())) {
-                Files.createDirectories(out.getParent());
-            }
-            try {
-                Files.write(out, sb.toString().getBytes(StandardCharsets.UTF_8));
-                System.out.println("Wrote JSON summary: " + out);
-            } catch (IOException io) {
-                die("Failed writing output JSON: " + io.getMessage());
+            if ("-".equals(cfg.outputJson)) {
+                System.out.println("JSON_RESULT: " + compactJsonString(sb.toString()));
+            } else {
+                Path out = Paths.get(cfg.outputJson);
+                if (out.getParent() != null && !Files.isDirectory(out.getParent())) {
+                    Files.createDirectories(out.getParent());
+                }
+                try {
+                    Files.write(out, sb.toString().getBytes(StandardCharsets.UTF_8));
+                    System.out.println("Wrote JSON summary: " + out);
+                } catch (IOException io) {
+                    die("Failed writing output JSON: " + io.getMessage());
+                }
             }
         }
     }
