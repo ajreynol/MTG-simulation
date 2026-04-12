@@ -103,7 +103,7 @@ def validate_db_name(name: str) -> str:
 
 
 def db_dir_for(root: Path, name: str) -> Path:
-    return root / "data" / validate_db_name(name)
+    return root / "data" / "dbs" / validate_db_name(name)
 
 
 def db_path_for(root: Path, name: str) -> Path:
@@ -910,7 +910,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Create and inspect deck matchup databases.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    mk_parser = subparsers.add_parser("mk", help="Create data/<name>/matchups.sqlite from data/decklists.")
+    mk_parser = subparsers.add_parser("mk", help="Create data/dbs/<name>/matchups.sqlite from data/decklists.")
     mk_parser.add_argument("name")
     mk_parser.add_argument("--force", action="store_true", help="Rebuild an existing database with the current decklists.")
     mk_parser.set_defaults(func=cmd_mk)

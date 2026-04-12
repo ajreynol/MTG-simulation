@@ -140,7 +140,7 @@ Create a fresh deck matchup database from the current `data/decklists/**/*.txt` 
 ./db_mk sandbox
 ```
 
-That creates `data/sandbox/matchups.sqlite`, stores every deck with an initial Elo of `1000.0`, and initializes the all-pairs win matrix to zero without running any matchups.
+That creates `data/dbs/sandbox/matchups.sqlite`, stores every deck with an initial Elo of `1000.0`, and initializes the all-pairs win matrix to zero without running any matchups.
 
 Inspect it with:
 
@@ -159,4 +159,4 @@ Run the next scheduled real XMage matchups:
 ./db_run_next sandbox 5
 ```
 
-Before each run, the script syncs in new deck files at Elo `1000.0` and stops with an error if a deck already in the database has disappeared from `data/decklists`. Matchups are chosen to balance total games per deck first, then games for that specific pair. Each completed match updates the pair win totals, both Elo ratings, and stores paths to the result JSON and debug log under `data/sandbox/runs/`.
+Before each run, the script syncs in new deck files at Elo `1000.0` and stops with an error if a deck already in the database has disappeared from `data/decklists`. Matchups are chosen to balance total games per deck first, then games for that specific pair. Each completed match updates the pair win totals, both Elo ratings, and stores paths to the result JSON and debug log under `data/dbs/sandbox/runs/`.
