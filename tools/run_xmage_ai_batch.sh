@@ -40,7 +40,11 @@ fi
 
 CLASS_FILE="$JAVA_OUT_DIR/XMageAIBatchRunner.class"
 if [[ ! -f "$CLASS_FILE" || "$JAVA_SRC" -nt "$CLASS_FILE" ]]; then
-  "$JAVAC_BIN" --release 8 -cp "$MAGE_CLIENT_LIB/*" -d "$JAVA_OUT_DIR" "$JAVA_SRC"
+  if "$JAVAC_BIN" --help 2>&1 | grep -q -- '--release'; then
+    "$JAVAC_BIN" --release 8 -cp "$MAGE_CLIENT_LIB/*" -d "$JAVA_OUT_DIR" "$JAVA_SRC"
+  else
+    "$JAVAC_BIN" -source 8 -target 8 -cp "$MAGE_CLIENT_LIB/*" -d "$JAVA_OUT_DIR" "$JAVA_SRC"
+  fi
 fi
 
 # Run from XMage server dir so CardRepository reads the populated server cards DB.

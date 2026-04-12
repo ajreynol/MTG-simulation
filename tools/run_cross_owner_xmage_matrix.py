@@ -117,13 +117,34 @@ def stage_decks(
     my_count: int,
     my_owner: str,
     andrew_owner: str,
+    my_decks: list[str] | None,
 ) -> tuple[list[dict[str, object]], list[dict[str, object]], Path]:
     source_dir = run_dir / "source_decks"
     source_dir.mkdir(parents=True, exist_ok=True)
 
     my_selected = []
-    eligible_rows = [row for row in my_rank_rows if not row.get("owner") or row.get("owner") == my_owner]
-    for row in eligible_rows[:my_count]:
+    if my_decks:
+        row_by_key = {
+            normalize_name(str(row["deck"])): row
+            for row in my_rank_rows
+            if not row.get("owner") or row.get("owner") == my_owner
+        }
+        chosen_rows = []
+        for deck_name in my_decks:
+            row = row_by_key.get(normalize_name(deck_name), {})
+            chosen_rows.append(
+                {
+                    "rank": int(row.get("rank", 0) or 0),
+                    "deck": deck_name,
+                    "elo": float(row.get("elo", 1500.0) or 1500.0),
+                    "adj_game_win_pct": float(row.get("adj_game_win_pct", 0.5) or 0.5),
+                }
+            )
+    else:
+        eligible_rows = [row for row in my_rank_rows if not row.get("owner") or row.get("owner") == my_owner]
+        chosen_rows = eligible_rows[:my_count]
+
+    for row in chosen_rows:
         source_path = find_deck_file(str(row["deck"]), my_source_dir)
         staged_name = f"robert__{source_path.stem}.txt"
         staged_path = source_dir / staged_name
@@ -133,9 +154,9 @@ def stage_decks(
                 "owner": my_owner,
                 "deck": source_path.stem,
                 "deck_id": make_deck_id(my_owner, source_path.stem),
-                "rank": row["rank"],
-                "elo": row["elo"],
-                "adj_game_win_pct": row["adj_game_win_pct"],
+                "rank": int(row.get("rank", 0) or 0),
+                "elo": float(row.get("elo", 1500.0) or 1500.0),
+                "adj_game_win_pct": float(row.get("adj_game_win_pct", 0.5) or 0.5),
                 "source_path": str(source_path),
                 "staged_path": str(staged_path),
                 "deck_size": deck_size(source_path),
@@ -350,6 +371,7 @@ def main() -> None:
     parser.add_argument("--my-source-dir", default="data/decklists/robert")
     parser.add_argument("--andrew-source-dir", default="data/decklists/andrew")
     parser.add_argument("--my-count", type=int, default=5)
+    parser.add_argument("--my-decks", nargs="+", default=[])
     parser.add_argument("--my-owner", default="Robert")
     parser.add_argument("--andrew-owner", default="Andrew")
     parser.add_argument("--andrew-decks", nargs="+", default=DEFAULT_ANDREW_DECKS)
@@ -385,6 +407,7 @@ def main() -> None:
         my_count=args.my_count,
         my_owner=args.my_owner,
         andrew_owner=args.andrew_owner,
+        my_decks=args.my_decks or None,
     )
     export_decks(root=root, source_dir=source_dir, export_dir=export_dir, min_size=args.min_size)
 

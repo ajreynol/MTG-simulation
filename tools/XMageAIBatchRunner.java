@@ -49,6 +49,8 @@ public class XMageAIBatchRunner {
     static {
         CARD_ALIASES.put("Giants Ire", "Giant's Ire");
         CARD_ALIASES.put("Druids Deliverance", "Druid's Deliverance");
+        CARD_ALIASES.put("Guttershipe", "Guttersnipe");
+        CARD_ALIASES.put("Rekdos Shread-Freak", "Rakdos Shred-Freak");
     }
 
     private static final class HeadlessClient implements MageClient {
