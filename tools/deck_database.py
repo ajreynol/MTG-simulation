@@ -434,6 +434,31 @@ def deck_total_matches(conn: sqlite3.Connection) -> dict[str, int]:
     return totals
 
 
+def deck_win_loss_records(conn: sqlite3.Connection) -> dict[str, dict[str, int]]:
+    records = {
+        str(row["id"]): {"wins": 0, "losses": 0, "games": 0}
+        for row in conn.execute("SELECT id FROM decks").fetchall()
+    }
+    rows = conn.execute(
+        """
+        SELECT deck_a_id, deck_b_id, wins_a, wins_b
+        FROM matchups
+        """
+    ).fetchall()
+    for row in rows:
+        deck_a_id = str(row["deck_a_id"])
+        deck_b_id = str(row["deck_b_id"])
+        wins_a = int(row["wins_a"])
+        wins_b = int(row["wins_b"])
+        records[deck_a_id]["wins"] += wins_a
+        records[deck_a_id]["losses"] += wins_b
+        records[deck_a_id]["games"] += wins_a + wins_b
+        records[deck_b_id]["wins"] += wins_b
+        records[deck_b_id]["losses"] += wins_a
+        records[deck_b_id]["games"] += wins_a + wins_b
+    return records
+
+
 def pair_total(row: sqlite3.Row) -> int:
     return int(row["wins_a"]) + int(row["wins_b"])
 
@@ -814,6 +839,7 @@ def inspect_database(args: argparse.Namespace) -> None:
 
         if args.decks:
             decks = fetch_decks(conn)
+            records = deck_win_loss_records(conn)
             output["decks"] = [
                 {
                     "id": deck["id"],
@@ -821,11 +847,15 @@ def inspect_database(args: argparse.Namespace) -> None:
                     "name": deck["name"],
                     "rel_path": deck["rel_path"],
                     "elo": float(deck["elo"]),
+                    "wins": records[str(deck["id"])]["wins"],
+                    "losses": records[str(deck["id"])]["losses"],
+                    "games": records[str(deck["id"])]["games"],
                 }
                 for deck in decks
             ]
 
         if args.elo:
+            records = deck_win_loss_records(conn)
             rows = conn.execute(
                 """
                 SELECT id, owner, name, elo
@@ -840,6 +870,9 @@ def inspect_database(args: argparse.Namespace) -> None:
                     "owner": row["owner"],
                     "name": row["name"],
                     "elo": float(row["elo"]),
+                    "wins": records[str(row["id"])]["wins"],
+                    "losses": records[str(row["id"])]["losses"],
+                    "games": records[str(row["id"])]["games"],
                 }
                 for idx, row in enumerate(rows, start=1)
             ]
@@ -874,8 +907,19 @@ def inspect_database(args: argparse.Namespace) -> None:
         assert isinstance(decks, list)
         sections.append(
             table(
-                ["id", "owner", "deck", "path"],
-                [[deck["id"], deck["owner"], deck["name"], deck["rel_path"]] for deck in decks],
+                ["id", "owner", "deck", "wins", "losses", "games", "path"],
+                [
+                    [
+                        deck["id"],
+                        deck["owner"],
+                        deck["name"],
+                        deck["wins"],
+                        deck["losses"],
+                        deck["games"],
+                        deck["rel_path"],
+                    ]
+                    for deck in decks
+                ],
             )
         )
     if "elo" in output:
@@ -883,9 +927,18 @@ def inspect_database(args: argparse.Namespace) -> None:
         assert isinstance(elo_rows, list)
         sections.append(
             table(
-                ["rank", "id", "owner", "deck", "elo"],
+                ["rank", "id", "owner", "deck", "elo", "wins", "losses", "games"],
                 [
-                    [row["rank"], row["id"], row["owner"], row["name"], f"{float(row['elo']):.1f}"]
+                    [
+                        row["rank"],
+                        row["id"],
+                        row["owner"],
+                        row["name"],
+                        f"{float(row['elo']):.1f}",
+                        row["wins"],
+                        row["losses"],
+                        row["games"],
+                    ]
                     for row in elo_rows
                 ],
             )
