@@ -80,7 +80,7 @@ fi
 CLASS_FILE="$JAVA_OUT_DIR/XMageAIBatchRunner.class"
 if [[ ! -f "$CLASS_FILE" || "$JAVA_SRC" -nt "$CLASS_FILE" ]]; then
   if [[ -z "$JAVAC_BIN" || ! -x "$JAVAC_BIN" ]]; then
-    echo "javac not found. Run ./configure.sh or set JAVAC_BIN to a valid compiler path." >&2
+    echo "javac not found. Run ./install_deps.sh or set JAVAC_BIN to a valid compiler path." >&2
     exit 1
   fi
   CLIENT_LIB_CP="$(java_path "$MAGE_CLIENT_LIB")/*"

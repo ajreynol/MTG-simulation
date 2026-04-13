@@ -81,7 +81,7 @@ def find_java(root: Path, explicit: str = "") -> str:
     found = shutil.which("java")
     if found:
         return found
-    raise FileNotFoundError("Java not found. Run ./configure.sh or pass --java-bin.")
+    raise FileNotFoundError("Java not found. Run ./install_deps.sh or pass --java-bin.")
 
 
 def resolve_inputs(paths: list[str]) -> list[Path]:

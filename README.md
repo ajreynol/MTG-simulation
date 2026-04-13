@@ -41,7 +41,7 @@ That means:
 1. Run the dependency installer:
 
 ```bash
-./configure.sh
+./install_deps.sh
 ```
 
 This downloads repo-local Python, Java 8, and XMage dependencies into ignored local runtime folders when needed.

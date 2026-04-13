@@ -22,7 +22,7 @@ SKIP_XMAGE=0
 
 usage() {
   cat <<'USAGE'
-Usage: ./configure.sh [options]
+Usage: ./install_deps.sh [options]
 
 Downloads repo-local dependencies needed by ./run:
   - Standalone Python 3.12 into ./.deps/python if Python 3.11+ is missing
@@ -60,7 +60,7 @@ debug_log() {
 }
 
 fail() {
-  printf 'configure.sh: %s\n' "$*" >&2
+  printf 'install_deps.sh: %s\n' "$*" >&2
   exit 1
 }
 
@@ -91,8 +91,8 @@ list_dir_sample() {
 on_error() {
   local code="$?"
   local line="${BASH_LINENO[0]:-unknown}"
-  printf 'configure.sh: failed near line %s with exit code %s\n' "$line" "$code" >&2
-  printf 'configure.sh: rerun with ./configure.sh --debug for shell trace output\n' >&2
+  printf 'install_deps.sh: failed near line %s with exit code %s\n' "$line" "$code" >&2
+  printf 'install_deps.sh: rerun with ./install_deps.sh --debug for shell trace output\n' >&2
 }
 trap on_error ERR
 

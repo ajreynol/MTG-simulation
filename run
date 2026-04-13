@@ -18,7 +18,7 @@ find_python_bin() {
 
 PYTHON_BIN="${PYTHON_BIN:-$(find_python_bin)}"
 if [[ -z "$PYTHON_BIN" ]]; then
-  echo "Python 3.11+ not found. Run ./configure.sh after installing Python." >&2
+  echo "Python 3.11+ not found. Run ./install_deps.sh after installing Python." >&2
   exit 1
 fi
 exec "$PYTHON_BIN" "$SCRIPT_DIR/tools/run_matchup.py" "$@"

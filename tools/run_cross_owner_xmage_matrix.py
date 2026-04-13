@@ -43,7 +43,7 @@ def find_bash() -> str:
     ):
         if candidate.exists():
             return str(candidate)
-    raise FileNotFoundError("bash not found. Install Git Bash or run ./configure.sh from a shell that provides bash.")
+    raise FileNotFoundError("bash not found. Install Git Bash or run ./install_deps.sh from a shell that provides bash.")
 
 
 def shell_script_cmd(script: Path, args: list[str]) -> list[str]:
