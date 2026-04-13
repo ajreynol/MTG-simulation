@@ -154,7 +154,7 @@ Inspect it with:
 ```
 
 Use `owner:deck` or a listed deck id if a plain deck name is ambiguous, for example `robert:infect` or `andrew_Dark_Ritual`.
-The composition view reads the local XMage card database and reports per-60 counts for lands, creatures, damage spells, creature removal, creature-buff instants, counterspells, artifacts/enchantments, planeswalkers, card advantage, mana/ramp/fixing, and other cards. Instants that create creature tokens count as creatures if they do not match a more specific category. It also reports detected deck colors, nonland average mana value, and any card names missing from XMage metadata. When you inspect named decks, it also prints the cards assigned to each category.
+The composition view reads the local XMage card database and reports per-60 counts for lands, creatures, damage spells, creature removal, creature-buff instants, counterspells, artifacts/enchantments, planeswalkers, card advantage, mana/ramp/fixing, and other cards. Instants and sorceries that create creature tokens count as creatures if they do not match a more specific category. It also reports detected deck colors, nonland average mana value, and any card names missing from XMage metadata. When you inspect named decks, it also prints the cards assigned to each category.
 
 Run the next scheduled real XMage matchups:
 

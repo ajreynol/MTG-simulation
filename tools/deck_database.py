@@ -505,11 +505,15 @@ def is_mana_ramp_or_fixing(info: CardMetadata) -> bool:
     return "add {" in rules or "search your library for a land" in rules or "search your library for up to" in rules
 
 
-def is_creature_making_instant(info: CardMetadata) -> bool:
-    if "INSTANT" not in info.types:
+def is_creature_making_spell(info: CardMetadata) -> bool:
+    if "INSTANT" not in info.types and "SORCERY" not in info.types:
         return False
     rules = rules_text(info)
-    return bool(re.search(r"\bcreate\b.+\bcreature token", rules))
+    patterns = [
+        r"\bcreate\b.+\bcreature tokens?\b",
+        r"\bput\b.+\bcreature tokens?\b.+\bonto the battlefield\b",
+    ]
+    return any(re.search(pattern, rules) for pattern in patterns)
 
 
 def classify_card(info: CardMetadata | None) -> str:
@@ -517,6 +521,8 @@ def classify_card(info: CardMetadata | None) -> str:
         return "other"
     if "LAND" in info.types:
         return "land"
+    if "PLANESWALKER" in info.types:
+        return "planeswalker"
     if "CREATURE" in info.types:
         return "creature"
     if is_damage_spell(info):
@@ -529,13 +535,11 @@ def classify_card(info: CardMetadata | None) -> str:
         return "counterspell"
     if "ARTIFACT" in info.types or "ENCHANTMENT" in info.types:
         return "artifact_enchantment"
-    if "PLANESWALKER" in info.types:
-        return "planeswalker"
     if is_card_advantage_spell(info):
         return "card_advantage"
     if is_mana_ramp_or_fixing(info):
         return "mana_ramp_fixing"
-    if is_creature_making_instant(info):
+    if is_creature_making_spell(info):
         return "creature"
     return "other"
 
