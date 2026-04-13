@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 import argparse
+import csv
 import hashlib
 import itertools
 import json
+import os
 import random
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -14,11 +17,73 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import run_matchup
+import xmage_phase1
 
 
 INITIAL_ELO = 1000.0
 ELO_K = 20.0
 SCHEMA_VERSION = "1"
+COMMENT_PREFIXES = ("#", "//")
+SECTION_NAMES = {
+    "artifact",
+    "artifacts",
+    "creature",
+    "creatures",
+    "enchantment",
+    "enchantments",
+    "instant",
+    "instants",
+    "land",
+    "lands",
+    "other spells",
+    "planeswalker",
+    "planeswalkers",
+    "sideboard",
+    "sideboard cards",
+    "sorceries",
+    "sorcery",
+}
+COLOR_COLUMNS = {
+    "white": "WHITE",
+    "blue": "BLUE",
+    "black": "BLACK",
+    "red": "RED",
+    "green": "GREEN",
+}
+COLOR_SYMBOLS = {
+    "white": "{W}",
+    "blue": "{U}",
+    "black": "{B}",
+    "red": "{R}",
+    "green": "{G}",
+}
+COLOR_DISPLAY = {
+    "white": "W",
+    "blue": "U",
+    "black": "B",
+    "red": "R",
+    "green": "G",
+}
+BASIC_LAND_COLORS = {
+    "Plains": "white",
+    "Island": "blue",
+    "Swamp": "black",
+    "Mountain": "red",
+    "Forest": "green",
+}
+COMPOSITION_CATEGORIES = [
+    "land",
+    "creature",
+    "damage_spell",
+    "kill_creature",
+    "creature_buff_instant",
+    "counterspell",
+    "artifact_enchantment",
+    "planeswalker",
+    "card_advantage",
+    "mana_ramp_fixing",
+    "other",
+]
 
 
 SCHEMA = """
@@ -87,6 +152,22 @@ class Deck:
     rel_path: str
     source_path: str
     elo: float = INITIAL_ELO
+
+
+@dataclass(frozen=True)
+class CardEntry:
+    name: str
+    qty: int
+
+
+@dataclass(frozen=True)
+class CardMetadata:
+    name: str
+    mana_value: int
+    types: frozenset[str]
+    mana_costs: str
+    rules: str
+    colors: frozenset[str]
 
 
 def repo_root() -> Path:
@@ -165,6 +246,327 @@ def scan_decklists(deck_root: Path) -> list[Deck]:
             )
         )
     return decks
+
+
+def resolve_deck_source_path(root: Path, deck: sqlite3.Row) -> Path:
+    source_path = Path(str(deck["source_path"]))
+    if source_path.is_absolute():
+        return source_path
+    return root / source_path
+
+
+def parse_deck_cards(path: Path) -> list[CardEntry]:
+    entries: list[CardEntry] = []
+    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        stripped = raw.strip()
+        if not stripped:
+            continue
+        lowered = stripped.lower()
+        if lowered.startswith(COMMENT_PREFIXES) or lowered in SECTION_NAMES:
+            continue
+        if lowered.startswith("sb:"):
+            stripped = stripped[3:].strip()
+
+        parsed = xmage_phase1.parse_deck_line(stripped)
+        if not parsed:
+            continue
+        name, qty = parsed
+        if not name or name.lower() in SECTION_NAMES:
+            continue
+        entries.append(CardEntry(name=name, qty=qty))
+    return entries
+
+
+def find_java(root: Path, explicit: str = "") -> str:
+    if explicit:
+        return explicit
+    env_java = os.environ.get("JAVA_BIN", "")
+    if env_java:
+        return env_java
+    local_java = root / "java" / "temurin8-jdk" / "bin" / ("java.exe" if os.name == "nt" else "java")
+    if local_java.exists():
+        return str(local_java)
+    found = shutil.which("java")
+    if found:
+        return found
+    raise FileNotFoundError("Java not found. Run ./install_deps.sh or pass --java-bin.")
+
+
+def sql_quote(value: str) -> str:
+    return value.replace("'", "''")
+
+
+def bool_from_csv(value: str) -> bool:
+    return value.strip().upper() == "TRUE"
+
+
+def split_xmage_list(value: str) -> frozenset[str]:
+    parts = [part.strip().upper() for part in value.split("@@@") if part.strip()]
+    return frozenset(parts)
+
+
+def canonical_card_key(name: str) -> str:
+    return name.casefold().strip()
+
+
+def cleanup_xmage_metadata_scratch(scratch_db_base: Path, metadata_csv: Path) -> None:
+    for path in [
+        metadata_csv,
+        Path(f"{scratch_db_base}.mv.db"),
+        Path(f"{scratch_db_base}.trace.db"),
+        Path(f"{scratch_db_base}.lock.db"),
+    ]:
+        try:
+            path.unlink(missing_ok=True)
+        except PermissionError:
+            pass
+
+
+def load_xmage_card_metadata(root: Path, xmage_dir: Path, java_bin: str) -> dict[str, CardMetadata]:
+    server_dir = xmage_dir / "mage-server"
+    h2_jar = server_dir / "lib" / "h2-1.4.197.jar"
+    db_file = server_dir / "db" / "cards.h2.mv.db"
+    if not h2_jar.exists():
+        raise FileNotFoundError(f"H2 jar not found: {h2_jar}")
+    if not db_file.exists():
+        raise FileNotFoundError(f"XMage cards database not found: {db_file}")
+
+    scratch = root / ".deps" / "xmage_inspect"
+    scratch.mkdir(parents=True, exist_ok=True)
+    scratch_name = f"cards_metadata_{os.getpid()}_{int(time.time() * 1000)}"
+    scratch_db_base = scratch / f"{scratch_name}.h2"
+    scratch_db_file = Path(f"{scratch_db_base}.mv.db")
+    shutil.copy2(db_file, scratch_db_file)
+    metadata_csv = scratch / f"{scratch_name}.csv"
+    if metadata_csv.exists():
+        metadata_csv.unlink()
+
+    query = (
+        "SELECT NAME, MANAVALUE, TYPES, MANACOSTS, RULES, "
+        "BLACK, BLUE, GREEN, RED, WHITE "
+        "FROM CARD "
+        "ORDER BY NAME, SETCODE, CARDNUMBERASINT"
+    )
+    sql = f"CALL CSVWRITE('{sql_quote(str(metadata_csv.resolve()))}', '{query}')"
+    cmd = [
+        java_bin,
+        "-cp",
+        str(h2_jar),
+        "org.h2.tools.Shell",
+        "-url",
+        f"jdbc:h2:file:./{scratch_name}.h2;IGNORECASE=TRUE",
+        "-sql",
+        sql,
+    ]
+    cards: dict[str, CardMetadata] = {}
+    try:
+        completed = subprocess.run(
+            cmd,
+            cwd=str(scratch),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=False,
+        )
+        if completed.returncode != 0:
+            details = (completed.stderr or completed.stdout).strip()
+            raise RuntimeError(f"Could not read XMage card database: {details}")
+        if not metadata_csv.exists():
+            raise RuntimeError("XMage card database query did not produce a metadata export")
+
+        with metadata_csv.open("r", encoding="utf-8", errors="replace", newline="") as handle:
+            for row in csv.DictReader(handle):
+                name = str(row.get("NAME") or "").strip()
+                if not name:
+                    continue
+                key = canonical_card_key(name)
+                if key in cards:
+                    continue
+                colors = {
+                    color
+                    for color, column in COLOR_COLUMNS.items()
+                    if bool_from_csv(str(row.get(column) or ""))
+                }
+                mana_costs = str(row.get("MANACOSTS") or "")
+                rules = str(row.get("RULES") or "")
+                for color, symbol in COLOR_SYMBOLS.items():
+                    if symbol in mana_costs or symbol in rules:
+                        colors.add(color)
+                if name in BASIC_LAND_COLORS:
+                    colors.add(BASIC_LAND_COLORS[name])
+                mana_value_raw = str(row.get("MANAVALUE") or "0").strip()
+                try:
+                    mana_value = int(mana_value_raw)
+                except ValueError:
+                    mana_value = 0
+                cards[key] = CardMetadata(
+                    name=name,
+                    mana_value=mana_value,
+                    types=split_xmage_list(str(row.get("TYPES") or "")),
+                    mana_costs=mana_costs,
+                    rules=rules,
+                    colors=frozenset(colors),
+                )
+    finally:
+        cleanup_xmage_metadata_scratch(scratch_db_base, metadata_csv)
+    if not cards:
+        raise RuntimeError("XMage card metadata export was empty")
+    return cards
+
+
+def rules_text(info: CardMetadata) -> str:
+    return info.rules.replace("@@@", " ").casefold()
+
+
+def is_damage_spell(info: CardMetadata) -> bool:
+    if "INSTANT" not in info.types and "SORCERY" not in info.types:
+        return False
+    rules = rules_text(info)
+    return bool(re.search(r"\bdeals?\b.+\bdamage\b", rules))
+
+
+def is_kill_creature_spell(info: CardMetadata) -> bool:
+    rules = rules_text(info)
+    if "creature" not in rules:
+        return False
+    patterns = [
+        r"\bdestroy\b.+\bcreature",
+        r"\bexile\b.+\bcreature",
+        r"\bcreature\b.+\bdestroy",
+        r"\bcreature\b.+\bexile",
+        r"\bcreature\b.+gets\s+-[x0-9]+/-[x0-9]+",
+        r"\bcreature\b.+\bsacrifices?\b",
+        r"\bsacrifices?\b.+\bcreature",
+    ]
+    return any(re.search(pattern, rules) for pattern in patterns)
+
+
+def is_creature_buff_instant(info: CardMetadata) -> bool:
+    if "INSTANT" not in info.types:
+        return False
+    rules = rules_text(info)
+    if "creature" not in rules:
+        return False
+    patterns = [
+        r"\btarget creature\b.+gets\s+\+",
+        r"\bcreature\b.+gets\s+\+",
+        r"\bcreatures\b.+get\s+\+",
+        r"\bput\b.+\+1/\+1 counter",
+        r"\bgains?\b.+\bfirst strike\b",
+        r"\bgains?\b.+\bflying\b",
+        r"\bgains?\b.+\bindestructible\b",
+        r"\bgains?\b.+\blifelink\b",
+        r"\bgains?\b.+\btrample\b",
+        r"\bgains?\b.+\bvigilance\b",
+        r"\bprevent\b.+\bdamage\b.+\bcreature\b",
+        r"\bregenerate\b.+\bcreature\b",
+    ]
+    return any(re.search(pattern, rules) for pattern in patterns)
+
+
+def is_counterspell(info: CardMetadata) -> bool:
+    rules = rules_text(info)
+    return bool(re.search(r"\bcounter target\b.+\bspell\b", rules))
+
+
+def is_card_advantage_spell(info: CardMetadata) -> bool:
+    rules = rules_text(info)
+    return any(
+        phrase in rules
+        for phrase in (
+            "draw a card",
+            "draw two cards",
+            "draw three cards",
+            "search your library",
+            "return target card",
+            "return up to",
+        )
+    )
+
+
+def is_mana_ramp_or_fixing(info: CardMetadata) -> bool:
+    rules = rules_text(info)
+    return "add {" in rules or "search your library for a land" in rules or "search your library for up to" in rules
+
+
+def is_creature_making_instant(info: CardMetadata) -> bool:
+    if "INSTANT" not in info.types:
+        return False
+    rules = rules_text(info)
+    return bool(re.search(r"\bcreate\b.+\bcreature token", rules))
+
+
+def classify_card(info: CardMetadata | None) -> str:
+    if info is None:
+        return "other"
+    if "LAND" in info.types:
+        return "land"
+    if "CREATURE" in info.types:
+        return "creature"
+    if is_damage_spell(info):
+        return "damage_spell"
+    if is_kill_creature_spell(info):
+        return "kill_creature"
+    if is_creature_buff_instant(info):
+        return "creature_buff_instant"
+    if is_counterspell(info):
+        return "counterspell"
+    if "ARTIFACT" in info.types or "ENCHANTMENT" in info.types:
+        return "artifact_enchantment"
+    if "PLANESWALKER" in info.types:
+        return "planeswalker"
+    if is_card_advantage_spell(info):
+        return "card_advantage"
+    if is_mana_ramp_or_fixing(info):
+        return "mana_ramp_fixing"
+    if is_creature_making_instant(info):
+        return "creature"
+    return "other"
+
+
+def deck_composition(deck: sqlite3.Row, root: Path, card_metadata: dict[str, CardMetadata]) -> dict[str, object]:
+    path = resolve_deck_source_path(root, deck)
+    entries = parse_deck_cards(path)
+    counts = {category: 0 for category in COMPOSITION_CATEGORIES}
+    colors = {color: False for color in COLOR_COLUMNS}
+    unknown_cards: list[str] = []
+    total_cards = 0
+    known_cards = 0
+    nonland_cards = 0
+    nonland_mana_total = 0
+
+    for entry in entries:
+        total_cards += entry.qty
+        info = card_metadata.get(canonical_card_key(entry.name))
+        category = classify_card(info)
+        counts[category] += entry.qty
+        if info is None:
+            unknown_cards.append(entry.name)
+            continue
+        known_cards += entry.qty
+        for color in info.colors:
+            colors[color] = True
+        if "LAND" not in info.types:
+            nonland_cards += entry.qty
+            nonland_mana_total += entry.qty * info.mana_value
+
+    scale = 60.0 / total_cards if total_cards > 60 else 1.0
+    counts_per_60 = {category: counts[category] * scale for category in COMPOSITION_CATEGORIES}
+    average_mana_value = nonland_mana_total / nonland_cards if nonland_cards else 0.0
+    return {
+        "id": deck["id"],
+        "owner": deck["owner"],
+        "name": deck["name"],
+        "rel_path": deck["rel_path"],
+        "total_cards": total_cards,
+        "known_cards": known_cards,
+        "unknown_cards": sorted(set(unknown_cards), key=str.casefold),
+        "normalization_factor": scale,
+        "counts": counts,
+        "counts_per_60": counts_per_60,
+        "colors": colors,
+        "average_mana_value": average_mana_value,
+    }
 
 
 def connect_existing(db_path: Path) -> sqlite3.Connection:
@@ -824,7 +1226,7 @@ def inspect_database(args: argparse.Namespace) -> None:
     output: dict[str, object] = {"database": str(db_path)}
 
     with connect_existing(db_path) as conn:
-        wants_summary = not args.decks and not args.elo and not args.matchup
+        wants_summary = not args.decks and not args.elo and not args.matchup and args.composition is None
         if wants_summary:
             metadata = fetch_metadata(conn)
             deck_count = conn.execute("SELECT COUNT(*) FROM decks").fetchone()[0]
@@ -881,6 +1283,17 @@ def inspect_database(args: argparse.Namespace) -> None:
             deck_a = resolve_deck(conn, args.matchup[0])
             deck_b = resolve_deck(conn, args.matchup[1])
             output["matchup"] = fetch_matchup(conn, deck_a, deck_b)
+
+        if args.composition is not None:
+            if args.composition:
+                decks = [resolve_deck(conn, query) for query in args.composition]
+            else:
+                decks = fetch_decks(conn)
+            xmage_dir = Path(args.xmage_dir)
+            if not xmage_dir.is_absolute():
+                xmage_dir = root / xmage_dir
+            card_metadata = load_xmage_card_metadata(root, xmage_dir, find_java(root, args.java_bin))
+            output["composition"] = [deck_composition(deck, root, card_metadata) for deck in decks]
 
     if args.json:
         print(json.dumps(output, indent=2) + "\n", end="")
@@ -953,6 +1366,53 @@ def inspect_database(args: argparse.Namespace) -> None:
                     f"{matchup['deck_a']}: {matchup['wins_a']} wins",
                     f"{matchup['deck_b']}: {matchup['wins_b']} wins",
                 ]
+            )
+        )
+    if "composition" in output:
+        compositions = output["composition"]
+        assert isinstance(compositions, list)
+        color_order = ["white", "blue", "black", "red", "green"]
+        sections.append(
+            table(
+                [
+                    "id",
+                    "cards",
+                    "land/60",
+                    "creature/60",
+                    "damage/60",
+                    "kill/60",
+                    "buff/60",
+                    "counter/60",
+                    "art_ench/60",
+                    "walkers/60",
+                    "draw/60",
+                    "mana/60",
+                    "other/60",
+                    "colors",
+                    "avg_mv",
+                    "unknown",
+                ],
+                [
+                    [
+                        row["id"],
+                        row["total_cards"],
+                        f"{row['counts_per_60']['land']:.1f}",
+                        f"{row['counts_per_60']['creature']:.1f}",
+                        f"{row['counts_per_60']['damage_spell']:.1f}",
+                        f"{row['counts_per_60']['kill_creature']:.1f}",
+                        f"{row['counts_per_60']['creature_buff_instant']:.1f}",
+                        f"{row['counts_per_60']['counterspell']:.1f}",
+                        f"{row['counts_per_60']['artifact_enchantment']:.1f}",
+                        f"{row['counts_per_60']['planeswalker']:.1f}",
+                        f"{row['counts_per_60']['card_advantage']:.1f}",
+                        f"{row['counts_per_60']['mana_ramp_fixing']:.1f}",
+                        f"{row['counts_per_60']['other']:.1f}",
+                        "".join(COLOR_DISPLAY[color] for color in color_order if row["colors"][color]) or "-",
+                        f"{row['average_mana_value']:.2f}",
+                        len(row["unknown_cards"]),
+                    ]
+                    for row in compositions
+                ],
             )
         )
 
@@ -1078,6 +1538,14 @@ def build_parser() -> argparse.ArgumentParser:
     inspect_parser.add_argument("--decks", "--list-decks", action="store_true", help="List decks in the database.")
     inspect_parser.add_argument("--elo", "--ratings", action="store_true", help="List Elo ratings.")
     inspect_parser.add_argument(
+        "--composition",
+        "--comp",
+        "--cards",
+        nargs="*",
+        metavar="DECK",
+        help="Show deck composition for all decks, or only matching deck ids/names.",
+    )
+    inspect_parser.add_argument(
         "--matchup",
         "--wl",
         "--vs",
@@ -1087,6 +1555,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Show wins and losses between two decks.",
     )
     inspect_parser.add_argument("--json", action="store_true", help="Print machine-readable JSON.")
+    inspect_parser.add_argument("--xmage-dir", default="xmage", help="XMage install directory for card metadata.")
+    inspect_parser.add_argument("--java-bin", default="", help="Java executable for reading the XMage card database.")
     inspect_parser.set_defaults(func=inspect_database)
 
     run_parser = subparsers.add_parser("run-next", help="Run the next scheduled XMage matchups for a named database.")
@@ -1117,7 +1587,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         args.func(args)
-    except (FileExistsError, FileNotFoundError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as exc:
+    except (FileExistsError, FileNotFoundError, RuntimeError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0
