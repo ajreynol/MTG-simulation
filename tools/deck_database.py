@@ -84,6 +84,19 @@ COMPOSITION_CATEGORIES = [
     "mana_ramp_fixing",
     "other",
 ]
+CATEGORY_LABELS = {
+    "land": "Land",
+    "creature": "Creature",
+    "damage_spell": "Damage instant/sorcery",
+    "kill_creature": "Kill creature",
+    "creature_buff_instant": "Creature-buff instant",
+    "counterspell": "Counterspell",
+    "artifact_enchantment": "Artifact/enchantment",
+    "planeswalker": "Planeswalker",
+    "card_advantage": "Card advantage",
+    "mana_ramp_fixing": "Mana ramp/fixing",
+    "other": "Other",
+}
 
 
 SCHEMA = """
@@ -451,6 +464,9 @@ def is_creature_buff_instant(info: CardMetadata) -> bool:
         r"\btarget creature\b.+gets\s+\+",
         r"\bcreature\b.+gets\s+\+",
         r"\bcreatures\b.+get\s+\+",
+        r"\bdouble\b.+\bcreature.+\bpower\b",
+        r"\bdouble\b.+\bpower\b.+\bcreature\b",
+        r"\btarget creature.+\bpower\b.+\bdoubled\b",
         r"\bput\b.+\+1/\+1 counter",
         r"\bgains?\b.+\bfirst strike\b",
         r"\bgains?\b.+\bflying\b",
@@ -528,6 +544,7 @@ def deck_composition(deck: sqlite3.Row, root: Path, card_metadata: dict[str, Car
     path = resolve_deck_source_path(root, deck)
     entries = parse_deck_cards(path)
     counts = {category: 0 for category in COMPOSITION_CATEGORIES}
+    category_card_quantities: dict[str, dict[str, int]] = {category: {} for category in COMPOSITION_CATEGORIES}
     colors = {color: False for color in COLOR_COLUMNS}
     unknown_cards: list[str] = []
     total_cards = 0
@@ -540,6 +557,7 @@ def deck_composition(deck: sqlite3.Row, root: Path, card_metadata: dict[str, Car
         info = card_metadata.get(canonical_card_key(entry.name))
         category = classify_card(info)
         counts[category] += entry.qty
+        category_card_quantities[category][entry.name] = category_card_quantities[category].get(entry.name, 0) + entry.qty
         if info is None:
             unknown_cards.append(entry.name)
             continue
@@ -552,6 +570,19 @@ def deck_composition(deck: sqlite3.Row, root: Path, card_metadata: dict[str, Car
 
     scale = 60.0 / total_cards if total_cards > 60 else 1.0
     counts_per_60 = {category: counts[category] * scale for category in COMPOSITION_CATEGORIES}
+    category_cards = {
+        category: [
+            {
+                "name": name,
+                "qty": qty,
+                "qty_per_60": qty * scale,
+                "missing_metadata": canonical_card_key(name) not in card_metadata,
+            }
+            for name, qty in cards.items()
+        ]
+        for category, cards in category_card_quantities.items()
+        if cards
+    }
     average_mana_value = nonland_mana_total / nonland_cards if nonland_cards else 0.0
     return {
         "id": deck["id"],
@@ -564,6 +595,7 @@ def deck_composition(deck: sqlite3.Row, root: Path, card_metadata: dict[str, Car
         "normalization_factor": scale,
         "counts": counts,
         "counts_per_60": counts_per_60,
+        "category_cards": category_cards,
         "colors": colors,
         "average_mana_value": average_mana_value,
     }
@@ -1220,6 +1252,30 @@ def table(headers: list[str], rows: list[list[object]]) -> str:
     return "\n".join([header_line, rule_line, *body])
 
 
+def format_composition_card(entry: dict[str, object], scale: float) -> str:
+    qty = int(entry["qty"])
+    name = str(entry["name"])
+    missing = " [missing metadata]" if entry.get("missing_metadata") else ""
+    if scale == 1.0:
+        return f"{qty}x {name}{missing}"
+    return f"{qty}x {name} ({float(entry['qty_per_60']):.1f}/60){missing}"
+
+
+def composition_breakdown_text(composition: dict[str, object]) -> str:
+    scale = float(composition["normalization_factor"])
+    category_cards = composition["category_cards"]
+    assert isinstance(category_cards, dict)
+    lines = [f"{composition['id']} ({composition['name']}) card classifications:"]
+    for category in COMPOSITION_CATEGORIES:
+        cards = category_cards.get(category, [])
+        if not cards:
+            continue
+        assert isinstance(cards, list)
+        formatted_cards = ", ".join(format_composition_card(card, scale) for card in cards)
+        lines.append(f"{CATEGORY_LABELS[category]}: {formatted_cards}")
+    return "\n".join(lines)
+
+
 def inspect_database(args: argparse.Namespace) -> None:
     root = repo_root()
     db_path = db_path_for(root, args.name)
@@ -1415,6 +1471,10 @@ def inspect_database(args: argparse.Namespace) -> None:
                 ],
             )
         )
+        if args.composition:
+            for row in compositions:
+                assert isinstance(row, dict)
+                sections.append(composition_breakdown_text(row))
 
     print("\n\n".join(sections))
 
