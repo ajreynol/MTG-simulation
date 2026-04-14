@@ -11,7 +11,7 @@
 3 Bloodfray Giant
 3 Guild Feud
 2 Juggernaut
-1 Basalt Monolith
+1 Thran Dynamo
 2 Fanatic of Xenagos
 2 Worldspine Wurm
 4 Wild Growth

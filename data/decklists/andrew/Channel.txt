@@ -4,7 +4,7 @@
 
 4 Channel
 2 Mana Vault
-4 Basalt Monolith
+4 Thran Dynamo
 2 Feral Animist
 4 Yavimaya Ants
 2 Rampant Growth
